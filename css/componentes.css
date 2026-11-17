@@ -99,3 +99,13 @@ input[readonly] { background: #e6eaec; color: #4a5a63; cursor: not-allowed; }
 .mensagem-erro { margin: .3rem 0 0; color: #b3261e; font-size: .9rem; }
 input.campo-invalido { border-color: #b3261e; }
 dialog { padding: 1.5rem; border: 1px solid #c9d3d8; border-radius: 8px; }
+
+.menu-conta { position: relative; }
+.menu-conta summary { color: #fff; }
+
+.submenu {
+  display: block;
+  position: absolute;
+  background: #fff;
+}
+.submenu a { color: var(--cor-texto); }
