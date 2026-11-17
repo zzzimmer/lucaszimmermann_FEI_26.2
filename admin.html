@@ -4,39 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Relatórios - Tralharia</title>
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/layout.css">
-  <link rel="stylesheet" href="../css/componentes.css">
-  <link rel="stylesheet" href="../css/relatorios.css">
-  <link rel="stylesheet" href="../css/responsivo.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/relatorios.css">
+  <link rel="stylesheet" href="css/responsivo.css">
 </head>
 <body>
-<header>
+<header class="cabecalho-admin">
   <nav aria-label="Menu principal">
-    <a class="marca-loja" href="../index.html">Tralharia</a>
+    <a class="marca-loja" href="index.html">Tralharia</a>
     <input type="checkbox" id="menu-check" aria-label="Abrir menu">
     <label for="menu-check" class="botao-menu" aria-hidden="true">☰</label>
     <ul>
-      <li><a href="loja.html">Loja</a></li>
-      <li><a href="../categorias/vestuario.html">Vestuário</a></li>
-      <li><a href="../categorias/eletronicos.html">Eletrônicos</a></li>
-      <li><a href="../produtos/acessorios.html">Acessórios</a></li>
-      <li><a href="sobre.html">Sobre</a></li>
+      <li><a href="index/loja.html">Loja</a></li>
+      <li><a href="categorias/vestuario.html">Vestuário</a></li>
+      <li><a href="categorias/eletronicos.html">Eletrônicos</a></li>
+      <li><a href="produtos/acessorios.html">Acessórios</a></li>
+      <li><a href="index/sobre.html">Sobre</a></li>
       <li class="menu-conta">
         <details>
           <summary>Conta</summary>
           <ul class="submenu">
-            <li><a href="login.html">Login</a></li>
-            <li><a href="cadastro.html">Cadastro</a></li>
-            <li><a href="perfil.html">Perfil</a></li>
+            <li><a href="index/login.html">Login</a></li>
+            <li><a href="index/cadastro.html">Cadastro</a></li>
+            <li><a href="index/perfil.html">Perfil</a></li>
           </ul>
         </details>
       </li>
-      <li><a href="relatorios.html" aria-current="page">Relatórios</a></li>
-      <li><a href="contato.html">Contato</a></li>
-      <li><a href="carrinho.html">Carrinho</a></li>
+      <li><a href="admin.html" aria-current="page">Relatórios</a></li>
+      <li><a href="index/contato.html">Contato</a></li>
+      <li><a href="index/carrinho.html">Carrinho</a></li>
     </ul>
   </nav>
+  <p>Área administrativa — Relatório emitido em 10/11/2026 às 14:00</p>
 </header>
 <main>
   <h1>Relatórios</h1>
@@ -101,8 +102,8 @@
     </table>
   </section>
 </main>
-<footer>
-  <p>© 2026 Tralharia - Florianópolis, SC - contato@minhaloja.com</p>
+<footer class="rodape-admin">
+  <p>Tralharia — Área administrativa — Administrador: Admin (exemplo)</p>
 </footer>
 </body>
 </html>
