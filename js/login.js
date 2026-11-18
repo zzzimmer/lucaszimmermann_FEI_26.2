@@ -77,7 +77,7 @@ async function entrar(evento) {
   }
 
   removerDados(CHAVE_BLOQUEIO_LOGIN);
-  iniciarSessao(cliente.id);
+  iniciarSessao(cliente);
   window.location.href = "perfil.html";
 }
 

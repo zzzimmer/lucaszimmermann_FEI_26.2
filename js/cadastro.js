@@ -88,7 +88,9 @@ async function cadastrarCliente(evento) {
     telefone: campoTelefone.value.trim(),
     cpf: somenteDigitos(campoCpf.value),
     salt: salt,
-    hashSenha: hashSenha
+    hashSenha: hashSenha,
+    perfil: "cliente",
+    bloqueado: false
   };
 
   if (!adicionarCliente(novoCliente)) {
@@ -96,7 +98,7 @@ async function cadastrarCliente(evento) {
     return;
   }
 
-  iniciarSessao(novoCliente.id);
+  iniciarSessao(novoCliente);
   window.location.href = "perfil.html";
 }
 

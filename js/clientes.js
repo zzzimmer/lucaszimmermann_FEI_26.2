@@ -79,19 +79,3 @@ function excluirCliente(id) {
   }
   return salvarClientes(clientesRestantes);
 }
-
-function iniciarSessao(idCliente) {
-  return salvarDados(CHAVE_SESSAO, { idCliente: idCliente });
-}
-
-function encerrarSessao() {
-  return removerDados(CHAVE_SESSAO);
-}
-
-function buscarClienteLogado() {
-  const sessao = lerDados(CHAVE_SESSAO, null);
-  if (sessao === null) {
-    return null;
-  }
-  return buscarClientePorId(sessao.idCliente);
-}

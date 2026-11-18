@@ -116,7 +116,7 @@ async function salvarPerfil(evento) {
     return;
   }
 
-  const cliente = buscarClienteLogado();
+  const cliente = buscarUsuarioLogado();
   const novoNome = campoNome.value.trim();
   const novoEmail = campoEmail.value.trim().toLowerCase();
   const novoTelefone = campoTelefone.value.trim();
@@ -188,7 +188,7 @@ function confirmarExclusao() {
 }
 
 function iniciarPaginaPerfil() {
-  const cliente = buscarClienteLogado();
+  const cliente = buscarUsuarioLogado();
   if (cliente === null) {
     window.location.href = "login.html";
     return;
