@@ -2,6 +2,14 @@ const formularioLogin = document.getElementById("form-login");
 const campoEmail = document.getElementById("email");
 const campoSenha = document.getElementById("senha");
 const paragrafoResultado = document.getElementById("mensagem-resultado");
+const parametrosDaUrl = new URLSearchParams(window.location.search);
+
+function mostrarAviso() {
+  const aviso = parametrosDaUrl.get("aviso");
+  if (aviso === "expirada") {
+    paragrafoResultado.textContent = "Sua sessão expirou por inatividade. Entre novamente.";
+  }
+}
 
 function validarCampoEmail() {
   return exibirValidacao(campoEmail, validarFormatoEmail(campoEmail.value));
@@ -85,3 +93,4 @@ campoEmail.addEventListener("input", validarCampoEmail);
 campoSenha.addEventListener("input", validarCampoSenha);
 formularioLogin.addEventListener("submit", entrar);
 atualizarContagem();
+mostrarAviso();
