@@ -85,3 +85,11 @@ verificarSessao();
 setInterval(verificarSessao, 60000);
 document.addEventListener("click", renovarSessao);
 document.addEventListener("keydown", renovarSessao);
+
+function exigirLogin() {
+  const usuario = buscarUsuarioLogado();
+  if (usuario === null) {
+    irParaLogin("login");
+  }
+  return usuario;
+}

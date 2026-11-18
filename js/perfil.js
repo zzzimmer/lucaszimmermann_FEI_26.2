@@ -188,9 +188,8 @@ function confirmarExclusao() {
 }
 
 function iniciarPaginaPerfil() {
-  const cliente = buscarUsuarioLogado();
+  const cliente = exigirLogin();
   if (cliente === null) {
-    window.location.href = "login.html";
     return;
   }
   preencherFormulario(cliente);

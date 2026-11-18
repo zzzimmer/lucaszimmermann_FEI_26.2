@@ -8,7 +8,17 @@ function mostrarAviso() {
   const aviso = parametrosDaUrl.get("aviso");
   if (aviso === "expirada") {
     paragrafoResultado.textContent = "Sua sessão expirou por inatividade. Entre novamente.";
+  } else if (aviso === "login") {
+    paragrafoResultado.textContent = "Faça login para acessar essa página.";
   }
+}
+
+function destinoAposLogin() {
+  const retorno = parametrosDaUrl.get("retorno");
+  if (retorno === null || retorno.includes(":") || retorno.startsWith("//")) {
+    return "perfil.html";
+  }
+  return retorno;
 }
 
 function validarCampoEmail() {
@@ -86,7 +96,7 @@ async function entrar(evento) {
 
   removerDados(CHAVE_BLOQUEIO_LOGIN);
   iniciarSessao(cliente);
-  window.location.href = "perfil.html";
+  window.location.href = destinoAposLogin();
 }
 
 campoEmail.addEventListener("input", validarCampoEmail);
