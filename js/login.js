@@ -26,26 +26,57 @@ function validarFormularioLogin() {
   return focarPrimeiroInvalido(camposInvalidos);
 }
 
+function segundosDeBloqueio() {
+  const bloqueio = lerDados(CHAVE_BLOQUEIO_LOGIN, { tentativas: 0, bloqueadoAte: 0 });
+  return Math.ceil((bloqueio.bloqueadoAte - Date.now()) / 1000);
+}
+
+function atualizarContagem() {
+  const segundos = segundosDeBloqueio();
+  if (segundos > 0) {
+    paragrafoResultado.textContent = "Muitas tentativas. Tente novamente em " + segundos + " segundos.";
+    setTimeout(atualizarContagem, 1000);
+  } else {
+    paragrafoResultado.textContent = "";
+  }
+}
+
+function registrarFalha() {
+  const bloqueio = lerDados(CHAVE_BLOQUEIO_LOGIN, { tentativas: 0, bloqueadoAte: 0 });
+  bloqueio.tentativas = bloqueio.tentativas + 1;
+  if (bloqueio.tentativas >= 3) {
+    bloqueio.tentativas = 0;
+    bloqueio.bloqueadoAte = Date.now() + 60000;
+  }
+  salvarDados(CHAVE_BLOQUEIO_LOGIN, bloqueio);
+  if (segundosDeBloqueio() > 0) {
+    atualizarContagem();
+  } else {
+    paragrafoResultado.textContent = "E-mail ou senha inválidos.";
+  }
+}
+
 async function entrar(evento) {
   evento.preventDefault();
-  paragrafoResultado.textContent = "";
 
-  if (!validarFormularioLogin()) {
+  if (segundosDeBloqueio() > 0 || !validarFormularioLogin()) {
     return;
   }
+  paragrafoResultado.textContent = "";
 
   const cliente = buscarClientePorEmail(campoEmail.value);
   if (cliente === null) {
-    paragrafoResultado.textContent = "E-mail ou senha incorretos.";
+    registrarFalha();
     return;
   }
 
   const hashDigitado = await gerarHashSenha(campoSenha.value, cliente.salt);
   if (hashDigitado !== cliente.hashSenha) {
-    paragrafoResultado.textContent = "E-mail ou senha incorretos.";
+    registrarFalha();
     return;
   }
 
+  removerDados(CHAVE_BLOQUEIO_LOGIN);
   iniciarSessao(cliente.id);
   window.location.href = "perfil.html";
 }
@@ -53,3 +84,4 @@ async function entrar(evento) {
 campoEmail.addEventListener("input", validarCampoEmail);
 campoSenha.addEventListener("input", validarCampoSenha);
 formularioLogin.addEventListener("submit", entrar);
+atualizarContagem();

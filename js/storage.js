@@ -1,6 +1,7 @@
 const CHAVE_CLIENTES = "loja:clientes";
 const CHAVE_CONTADORES = "loja:contadores";
 const CHAVE_SESSAO = "loja:sessao";
+const CHAVE_BLOQUEIO_LOGIN = "loja:bloqueio-login";
 
 function lerDados(chave, valorPadrao) {
   try {
