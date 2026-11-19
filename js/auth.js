@@ -81,7 +81,26 @@ function renovarSessao() {
   }
 }
 
+function mostrarItensDoMenu(classe, mostrar) {
+  const itens = document.getElementsByClassName(classe);
+  for (let i = 0; i < itens.length; i++) {
+    itens[i].hidden = !mostrar;
+  }
+}
+
+function atualizarMenu() {
+  const usuario = buscarUsuarioLogado();
+  if (usuario === null) {
+    return;
+  }
+  const primeiroNome = usuario.nome.split(" ")[0];
+  document.getElementById("menu-saudacao").textContent = "Olá, " + primeiroNome;
+  mostrarItensDoMenu("so-visitante", false);
+  mostrarItensDoMenu("so-logado", true);
+}
+
 verificarSessao();
+atualizarMenu();
 setInterval(verificarSessao, 60000);
 document.addEventListener("click", renovarSessao);
 document.addEventListener("keydown", renovarSessao);
