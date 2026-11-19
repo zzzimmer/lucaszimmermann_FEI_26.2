@@ -10,12 +10,17 @@ function mostrarAviso() {
     paragrafoResultado.textContent = "Sua sessão expirou por inatividade. Entre novamente.";
   } else if (aviso === "login") {
     paragrafoResultado.textContent = "Faça login para acessar essa página.";
+  } else if (aviso === "admin") {
+    paragrafoResultado.textContent = "Essa página é só para o administrador.";
   }
 }
 
-function destinoAposLogin() {
+function destinoAposLogin(usuario) {
   const retorno = parametrosDaUrl.get("retorno");
   if (retorno === null || retorno.includes(":") || retorno.startsWith("//")) {
+    if (usuario.perfil === "administrador") {
+      return "../admin.html";
+    }
     return "perfil.html";
   }
   return retorno;
@@ -96,7 +101,7 @@ async function entrar(evento) {
 
   removerDados(CHAVE_BLOQUEIO_LOGIN);
   iniciarSessao(cliente);
-  window.location.href = destinoAposLogin();
+  window.location.href = destinoAposLogin(cliente);
 }
 
 campoEmail.addEventListener("input", validarCampoEmail);

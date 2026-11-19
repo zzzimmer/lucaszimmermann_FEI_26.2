@@ -93,3 +93,12 @@ function exigirLogin() {
   }
   return usuario;
 }
+
+function exigirAdmin() {
+  const usuario = buscarUsuarioLogado();
+  if (usuario === null || usuario.perfil !== "administrador") {
+    irParaLogin("admin");
+    return null;
+  }
+  return usuario;
+}
