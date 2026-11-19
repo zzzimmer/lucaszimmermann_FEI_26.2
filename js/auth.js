@@ -99,12 +99,6 @@ function atualizarMenu() {
   mostrarItensDoMenu("so-logado", true);
 }
 
-verificarSessao();
-atualizarMenu();
-setInterval(verificarSessao, 60000);
-document.addEventListener("click", renovarSessao);
-document.addEventListener("keydown", renovarSessao);
-
 function exigirLogin() {
   const usuario = buscarUsuarioLogado();
   if (usuario === null) {
@@ -121,3 +115,10 @@ function exigirAdmin() {
   }
   return usuario;
 }
+
+verificarSessao();
+atualizarMenu();
+setInterval(verificarSessao, 60000);
+document.addEventListener("click", renovarSessao);
+document.addEventListener("keydown", renovarSessao);
+document.getElementById("link-sair").addEventListener("click", encerrarSessao);
