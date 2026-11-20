@@ -99,6 +99,11 @@ async function entrar(evento) {
     return;
   }
 
+  if (cliente.bloqueado === true) {
+    paragrafoResultado.textContent = "Esta conta está bloqueada. Fale com a loja.";
+    return;
+  }
+
   removerDados(CHAVE_BLOQUEIO_LOGIN);
   iniciarSessao(cliente);
   window.location.href = destinoAposLogin(cliente);
