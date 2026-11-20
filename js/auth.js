@@ -97,6 +97,9 @@ function atualizarMenu() {
   document.getElementById("menu-saudacao").textContent = "Olá, " + primeiroNome;
   mostrarItensDoMenu("so-visitante", false);
   mostrarItensDoMenu("so-logado", true);
+  if (usuario.perfil === "administrador") {
+    mostrarItensDoMenu("so-admin", true);
+  }
 }
 
 function exigirLogin() {
@@ -116,6 +119,28 @@ function exigirAdmin() {
   return usuario;
 }
 
+function criarAdminSeNaoExistir() {
+  const usuarios = listarClientes();
+  for (let i = 0; i < usuarios.length; i++) {
+    if (usuarios[i].perfil === "administrador") {
+      return;
+    }
+  }
+  usuarios.push({
+    id: "ADM",
+    nome: "Administrador Tralharia",
+    email: "admin@tralharia.com",
+    telefone: "",
+    cpf: "",
+    salt: "8d14102dd98a312f77d496426ed179c6",
+    hashSenha: "c1161de326fba5301c1adb674740c43c8cb8cbd0974194af09c6526d5708df26",
+    perfil: "administrador",
+    bloqueado: false
+  });
+  salvarClientes(usuarios);
+}
+
+criarAdminSeNaoExistir();
 verificarSessao();
 atualizarMenu();
 setInterval(verificarSessao, 60000);

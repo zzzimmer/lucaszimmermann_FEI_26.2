@@ -8,6 +8,13 @@ O site é feito com HTML, CSS e JavaScript puro, sem servidor nem banco de dados
 
 Para a senha ser protegida com `crypto.subtle`, abra o site por um servidor local (por exemplo, a extensão Live Server do VS Code) em vez de abrir o arquivo direto.
 
+## Conta administradora
+
+Criada automaticamente na primeira vez que o site é aberto.
+
+- E-mail: `admin@tralharia.com`
+- Senha: `Admin1234`
+
 ## Mapa de chaves do localStorage
 
 Todas as chaves usam o prefixo `loja:`. Os valores são guardados em JSON.
