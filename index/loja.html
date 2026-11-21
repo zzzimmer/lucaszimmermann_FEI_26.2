@@ -77,10 +77,10 @@
           <div>
             <label for="ordem">Ordenar por</label>
             <select id="ordem">
-              <option>Relevância</option>
-              <option>Menor preço</option>
-              <option>Maior preço</option>
-              <option>Nome (A-Z)</option>
+              <option value="">Relevância</option>
+              <option value="menor">Menor preço</option>
+              <option value="maior">Maior preço</option>
+              <option value="nome">Nome (A-Z)</option>
             </select>
           </div>
         </div>
@@ -89,6 +89,7 @@
   </section>
   <h2>Produtos</h2>
   <div class="grade-produtos" id="lista-produtos"></div>
+  <p id="nada-encontrado" hidden>Nenhum produto encontrado.</p>
 </main>
 <footer>
   <p>© 2026 Tralharia - Florianópolis, SC - contato@minhaloja.com</p>

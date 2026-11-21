@@ -2,6 +2,8 @@ const formularioFiltros = document.getElementById("form-filtros-loja");
 const campoBusca = document.getElementById("busca");
 const campoCategoria = document.getElementById("categoria");
 const campoPreco = document.getElementById("preco");
+const campoOrdem = document.getElementById("ordem");
+const avisoNadaEncontrado = document.getElementById("nada-encontrado");
 let temporizadorDaBusca = null;
 
 function passaNoFiltroDePreco(preco) {
@@ -31,8 +33,33 @@ function filtrarProdutos() {
   return resultado;
 }
 
+function compararMenorPreco(produtoA, produtoB) {
+  return produtoA.preco - produtoB.preco;
+}
+
+function compararMaiorPreco(produtoA, produtoB) {
+  return produtoB.preco - produtoA.preco;
+}
+
+function compararNome(produtoA, produtoB) {
+  return produtoA.nome.localeCompare(produtoB.nome);
+}
+
+function ordenarProdutos(lista) {
+  if (campoOrdem.value === "menor") {
+    lista.sort(compararMenorPreco);
+  } else if (campoOrdem.value === "maior") {
+    lista.sort(compararMaiorPreco);
+  } else if (campoOrdem.value === "nome") {
+    lista.sort(compararNome);
+  }
+}
+
 function atualizarLista() {
-  mostrarProdutos(filtrarProdutos(), "../");
+  const lista = filtrarProdutos();
+  ordenarProdutos(lista);
+  mostrarProdutos(lista, "../");
+  avisoNadaEncontrado.hidden = lista.length > 0;
 }
 
 function buscarComAtraso() {
@@ -53,4 +80,5 @@ formularioFiltros.addEventListener("submit", impedirEnvio);
 campoBusca.addEventListener("input", buscarComAtraso);
 campoCategoria.addEventListener("change", atualizarLista);
 campoPreco.addEventListener("change", atualizarLista);
+campoOrdem.addEventListener("change", atualizarLista);
 atualizarLista();
