@@ -67,6 +67,22 @@ function fecharDetalhes() {
   document.getElementById("dialogo-produto").close();
 }
 
+function adicionarProdutoAberto() {
+  const quantidade = Number(document.getElementById("detalhe-quantidade").value);
+  const mensagem = document.getElementById("detalhe-mensagem");
+  if (!Number.isInteger(quantidade) || quantidade < 1) {
+    mensagem.textContent = "Informe uma quantidade válida.";
+    return;
+  }
+  const erro = adicionarAoCarrinho(produtoAberto.id, quantidade);
+  if (erro === "") {
+    mensagem.textContent = "Produto adicionado ao carrinho.";
+  } else {
+    mensagem.textContent = erro;
+  }
+}
+
 function ligarBotoesDoDetalhe() {
   document.getElementById("botao-fechar-detalhe").addEventListener("click", fecharDetalhes);
+  document.getElementById("botao-adicionar-detalhe").addEventListener("click", adicionarProdutoAberto);
 }

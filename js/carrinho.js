@@ -1,3 +1,47 @@
-const botaoFinalizar = document.getElementById("botao-finalizar");
+function idDoCarrinhoAtual() {
+  const usuario = buscarUsuarioLogado();
+  if (usuario === null) {
+    return "visitante";
+  }
+  return usuario.id;
+}
 
-botaoFinalizar.addEventListener("click", exigirLogin);
+function lerItensDoCarrinho(idCarrinho) {
+  const carrinhos = lerDados(CHAVE_CARRINHO, {});
+  if (carrinhos[idCarrinho] === undefined) {
+    return [];
+  }
+  return carrinhos[idCarrinho];
+}
+
+function salvarItensDoCarrinho(idCarrinho, itens) {
+  const carrinhos = lerDados(CHAVE_CARRINHO, {});
+  carrinhos[idCarrinho] = itens;
+  return salvarDados(CHAVE_CARRINHO, carrinhos);
+}
+
+function buscarItem(itens, idProduto) {
+  for (let i = 0; i < itens.length; i++) {
+    if (itens[i].idProduto === idProduto) {
+      return itens[i];
+    }
+  }
+  return null;
+}
+
+function adicionarAoCarrinho(idProduto, quantidade) {
+  const produto = buscarProdutoPorId(idProduto);
+  const idCarrinho = idDoCarrinhoAtual();
+  const itens = lerItensDoCarrinho(idCarrinho);
+  let item = buscarItem(itens, idProduto);
+  if (item === null) {
+    item = { idProduto: idProduto, quantidade: 0 };
+    itens.push(item);
+  }
+  if (item.quantidade + quantidade > produto.estoque) {
+    return "Estoque insuficiente. Você já tem " + item.quantidade + " no carrinho.";
+  }
+  item.quantidade = item.quantidade + quantidade;
+  salvarItensDoCarrinho(idCarrinho, itens);
+  return "";
+}
