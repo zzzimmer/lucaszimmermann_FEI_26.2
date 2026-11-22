@@ -1,1 +1,2 @@
 mostrarProdutos(PRODUTOS, "");
+ligarBotoesDoDetalhe();

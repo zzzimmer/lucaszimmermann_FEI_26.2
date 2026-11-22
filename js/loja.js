@@ -81,4 +81,5 @@ campoBusca.addEventListener("input", buscarComAtraso);
 campoCategoria.addEventListener("change", atualizarLista);
 campoPreco.addEventListener("change", atualizarLista);
 campoOrdem.addEventListener("change", atualizarLista);
+ligarBotoesDoDetalhe();
 atualizarLista();

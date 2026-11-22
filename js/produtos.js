@@ -1,3 +1,5 @@
+let produtoAberto = null;
+
 function buscarProdutoPorId(id) {
   for (let i = 0; i < PRODUTOS.length; i++) {
     if (PRODUTOS[i].id === id) {
@@ -25,7 +27,15 @@ function criarCartaoProduto(produto, caminhoRaiz) {
   const preco = document.createElement("p");
   preco.textContent = formatarPreco(produto.preco);
 
-  cartao.append(imagem, nome, preco);
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "botao";
+  botao.textContent = "Ver detalhes";
+  botao.addEventListener("click", function () {
+    abrirDetalhes(produto, caminhoRaiz);
+  });
+
+  cartao.append(imagem, nome, preco, botao);
   return cartao;
 }
 
@@ -35,4 +45,28 @@ function mostrarProdutos(lista, caminhoRaiz) {
   for (let i = 0; i < lista.length; i++) {
     grade.append(criarCartaoProduto(lista[i], caminhoRaiz));
   }
+}
+
+function abrirDetalhes(produto, caminhoRaiz) {
+  produtoAberto = produto;
+  const imagem = document.getElementById("detalhe-imagem");
+  imagem.src = caminhoRaiz + produto.imagem;
+  imagem.alt = "Foto de " + produto.nome;
+  document.getElementById("detalhe-nome").textContent = produto.nome;
+  document.getElementById("detalhe-descricao").textContent = produto.descricao;
+  document.getElementById("detalhe-preco").textContent = formatarPreco(produto.preco);
+  document.getElementById("detalhe-estoque").textContent = "Estoque disponível: " + produto.estoque;
+  const campoQuantidade = document.getElementById("detalhe-quantidade");
+  campoQuantidade.value = 1;
+  campoQuantidade.max = produto.estoque;
+  document.getElementById("detalhe-mensagem").textContent = "";
+  document.getElementById("dialogo-produto").showModal();
+}
+
+function fecharDetalhes() {
+  document.getElementById("dialogo-produto").close();
+}
+
+function ligarBotoesDoDetalhe() {
+  document.getElementById("botao-fechar-detalhe").addEventListener("click", fecharDetalhes);
 }

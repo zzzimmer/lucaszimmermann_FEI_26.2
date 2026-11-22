@@ -49,6 +49,17 @@
   <img class="banner-principal" src="img/banner.svg" alt="Banner da Tralharia">
   <h2>Nossos produtos</h2>
   <div class="grade-produtos" id="lista-produtos"></div>
+  <dialog id="dialogo-produto" class="dialogo-produto" aria-labelledby="detalhe-nome">
+    <img id="detalhe-imagem" src="img/logo.svg" alt="">
+    <h2 id="detalhe-nome">Produto</h2>
+    <p id="detalhe-descricao"></p>
+    <p id="detalhe-preco"></p>
+    <p id="detalhe-estoque"></p>
+    <label for="detalhe-quantidade">Quantidade</label>
+    <input type="number" id="detalhe-quantidade" min="1" value="1">
+    <p id="detalhe-mensagem" role="status"></p>
+    <button id="botao-fechar-detalhe" type="button" class="botao">Fechar</button>
+  </dialog>
 </main>
 <footer>
   <p>© 2026 Tralharia - Florianópolis, SC - contato@minhaloja.com</p>

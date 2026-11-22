@@ -109,3 +109,4 @@ dialog { padding: 1.5rem; border: 1px solid #c9d3d8; border-radius: 8px; }
   background: #fff;
 }
 .submenu a { color: var(--cor-texto); }
+.dialogo-produto { max-width: 500px; }
