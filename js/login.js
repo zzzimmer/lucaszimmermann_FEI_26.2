@@ -106,6 +106,7 @@ async function entrar(evento) {
 
   removerDados(CHAVE_BLOQUEIO_LOGIN);
   iniciarSessao(cliente);
+  mesclarCarrinhoDoVisitante(cliente.id);
   window.location.href = destinoAposLogin(cliente);
 }
 

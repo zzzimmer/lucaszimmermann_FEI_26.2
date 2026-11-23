@@ -72,6 +72,24 @@ function removerDoCarrinho(idProduto) {
   salvarItensDoCarrinho(idCarrinho, itensRestantes);
 }
 
+function mesclarCarrinhoDoVisitante(idCliente) {
+  const itensDoVisitante = lerItensDoCarrinho("visitante");
+  const itensDoCliente = lerItensDoCarrinho(idCliente);
+  for (let i = 0; i < itensDoVisitante.length; i++) {
+    const produto = buscarProdutoPorId(itensDoVisitante[i].idProduto);
+    if (produto !== null) {
+      let item = buscarItem(itensDoCliente, produto.id);
+      if (item === null) {
+        item = { idProduto: produto.id, quantidade: 0 };
+        itensDoCliente.push(item);
+      }
+      item.quantidade = Math.min(item.quantidade + itensDoVisitante[i].quantidade, produto.estoque);
+    }
+  }
+  salvarItensDoCarrinho(idCliente, itensDoCliente);
+  salvarItensDoCarrinho("visitante", []);
+}
+
 function atualizarContadorDoCarrinho() {
   const itens = lerItensDoCarrinho(idDoCarrinhoAtual());
   let quantidadeTotal = 0;

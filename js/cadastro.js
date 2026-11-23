@@ -99,6 +99,7 @@ async function cadastrarCliente(evento) {
   }
 
   iniciarSessao(novoCliente);
+  mesclarCarrinhoDoVisitante(novoCliente.id);
   window.location.href = "perfil.html";
 }
 
