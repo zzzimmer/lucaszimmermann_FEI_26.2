@@ -17,7 +17,9 @@ function lerItensDoCarrinho(idCarrinho) {
 function salvarItensDoCarrinho(idCarrinho, itens) {
   const carrinhos = lerDados(CHAVE_CARRINHO, {});
   carrinhos[idCarrinho] = itens;
-  return salvarDados(CHAVE_CARRINHO, carrinhos);
+  const salvou = salvarDados(CHAVE_CARRINHO, carrinhos);
+  atualizarContadorDoCarrinho();
+  return salvou;
 }
 
 function buscarItem(itens, idProduto) {
@@ -69,3 +71,14 @@ function removerDoCarrinho(idProduto) {
   }
   salvarItensDoCarrinho(idCarrinho, itensRestantes);
 }
+
+function atualizarContadorDoCarrinho() {
+  const itens = lerItensDoCarrinho(idDoCarrinhoAtual());
+  let quantidadeTotal = 0;
+  for (let i = 0; i < itens.length; i++) {
+    quantidadeTotal = quantidadeTotal + itens[i].quantidade;
+  }
+  document.getElementById("contador-carrinho").textContent = quantidadeTotal;
+}
+
+atualizarContadorDoCarrinho();
