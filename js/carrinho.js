@@ -40,7 +40,7 @@ function adicionarAoCarrinho(idProduto, quantidade) {
     item = { idProduto: idProduto, quantidade: 0 };
     itens.push(item);
   }
-  if (item.quantidade + quantidade > produto.estoque) {
+  if (item.quantidade + quantidade > estoqueAtual(produto)) {
     return "Estoque insuficiente. Você já tem " + item.quantidade + " no carrinho.";
   }
   item.quantidade = item.quantidade + quantidade;
@@ -54,7 +54,7 @@ function alterarQuantidade(idProduto, variacao) {
   const itens = lerItensDoCarrinho(idCarrinho);
   const item = buscarItem(itens, idProduto);
   const novaQuantidade = item.quantidade + variacao;
-  if (novaQuantidade >= 1 && novaQuantidade <= produto.estoque) {
+  if (novaQuantidade >= 1 && novaQuantidade <= estoqueAtual(produto)) {
     item.quantidade = novaQuantidade;
     salvarItensDoCarrinho(idCarrinho, itens);
   }
@@ -83,7 +83,7 @@ function mesclarCarrinhoDoVisitante(idCliente) {
         item = { idProduto: produto.id, quantidade: 0 };
         itensDoCliente.push(item);
       }
-      item.quantidade = Math.min(item.quantidade + itensDoVisitante[i].quantidade, produto.estoque);
+      item.quantidade = Math.min(item.quantidade + itensDoVisitante[i].quantidade, estoqueAtual(produto));
     }
   }
   salvarItensDoCarrinho(idCliente, itensDoCliente);

@@ -29,7 +29,7 @@ function criarLinhaDoItem(item, produto) {
     alterarQuantidade(produto.id, 1);
     mostrarCarrinho();
   });
-  botaoMais.disabled = item.quantidade >= produto.estoque;
+  botaoMais.disabled = item.quantidade >= estoqueAtual(produto);
 
   const botaoRemover = criarBotao("Remover", "botao-remover", function () {
     removerDoCarrinho(produto.id);

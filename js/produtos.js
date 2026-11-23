@@ -9,6 +9,23 @@ function buscarProdutoPorId(id) {
   return null;
 }
 
+function estoqueAtual(produto) {
+  const estoques = lerDados(CHAVE_ESTOQUE, {});
+  if (estoques[produto.id] === undefined) {
+    return produto.estoque;
+  }
+  return estoques[produto.id];
+}
+
+function darBaixaNoEstoque(itens) {
+  const estoques = lerDados(CHAVE_ESTOQUE, {});
+  for (let i = 0; i < itens.length; i++) {
+    const produto = buscarProdutoPorId(itens[i].idProduto);
+    estoques[produto.id] = estoqueAtual(produto) - itens[i].quantidade;
+  }
+  return salvarDados(CHAVE_ESTOQUE, estoques);
+}
+
 function formatarPreco(valor) {
   return "R$ " + valor.toFixed(2).replace(".", ",");
 }
@@ -55,10 +72,10 @@ function abrirDetalhes(produto, caminhoRaiz) {
   document.getElementById("detalhe-nome").textContent = produto.nome;
   document.getElementById("detalhe-descricao").textContent = produto.descricao;
   document.getElementById("detalhe-preco").textContent = formatarPreco(produto.preco);
-  document.getElementById("detalhe-estoque").textContent = "Estoque disponível: " + produto.estoque;
+  document.getElementById("detalhe-estoque").textContent = "Estoque disponível: " + estoqueAtual(produto);
   const campoQuantidade = document.getElementById("detalhe-quantidade");
   campoQuantidade.value = 1;
-  campoQuantidade.max = produto.estoque;
+  campoQuantidade.max = estoqueAtual(produto);
   document.getElementById("detalhe-mensagem").textContent = "";
   document.getElementById("dialogo-produto").showModal();
 }
