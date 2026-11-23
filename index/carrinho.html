@@ -54,31 +54,10 @@
       <thead>
         <tr><th scope="col">Produto</th><th scope="col">Quantidade</th><th scope="col">Preço unitário</th><th scope="col">Subtotal</th><th scope="col">Ação</th></tr>
       </thead>
-      <tbody id="itens-carrinho">
-        <tr>
-          <td>Camiseta</td>
-          <td>2</td>
-          <td>R$ 50,00</td>
-          <td>R$ 100,00</td>
-          <td><button type="button" class="botao-remover" data-produto-id="camiseta">Remover</button></td>
-        </tr>
-        <tr>
-          <td>Mouse</td>
-          <td>1</td>
-          <td>R$ 60,00</td>
-          <td>R$ 60,00</td>
-          <td><button type="button" class="botao-remover" data-produto-id="mouse">Remover</button></td>
-        </tr>
-        <tr>
-          <td>Boné</td>
-          <td>3</td>
-          <td>R$ 45,00</td>
-          <td>R$ 135,00</td>
-          <td><button type="button" class="botao-remover" data-produto-id="bone">Remover</button></td>
-        </tr>
-      </tbody>
+      <tbody id="itens-carrinho"></tbody>
     </table>
-    <p><strong>Total:</strong> <span id="total-carrinho">R$ 295,00</span></p>
+    <p id="carrinho-vazio" hidden>Seu carrinho está vazio.</p>
+    <p><strong>Total:</strong> <span id="total-carrinho">R$ 0,00</span></p>
     <a href="loja.html" class="botao">← Continuar comprando</a>
     <button id="botao-finalizar" type="button" class="botao">Finalizar compra</button>
   </section>

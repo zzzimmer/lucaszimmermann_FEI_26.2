@@ -45,3 +45,27 @@ function adicionarAoCarrinho(idProduto, quantidade) {
   salvarItensDoCarrinho(idCarrinho, itens);
   return "";
 }
+
+function alterarQuantidade(idProduto, variacao) {
+  const produto = buscarProdutoPorId(idProduto);
+  const idCarrinho = idDoCarrinhoAtual();
+  const itens = lerItensDoCarrinho(idCarrinho);
+  const item = buscarItem(itens, idProduto);
+  const novaQuantidade = item.quantidade + variacao;
+  if (novaQuantidade >= 1 && novaQuantidade <= produto.estoque) {
+    item.quantidade = novaQuantidade;
+    salvarItensDoCarrinho(idCarrinho, itens);
+  }
+}
+
+function removerDoCarrinho(idProduto) {
+  const idCarrinho = idDoCarrinhoAtual();
+  const itens = lerItensDoCarrinho(idCarrinho);
+  const itensRestantes = [];
+  for (let i = 0; i < itens.length; i++) {
+    if (itens[i].idProduto !== idProduto) {
+      itensRestantes.push(itens[i]);
+    }
+  }
+  salvarItensDoCarrinho(idCarrinho, itensRestantes);
+}
