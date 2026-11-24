@@ -224,3 +224,18 @@ async function gerarHashSenha(senha, salt) {
   const resultado = await crypto.subtle.digest("SHA-256", textoEmBytes);
   return converterBytesParaHexadecimal(new Uint8Array(resultado));
 }
+
+function validarCep(cep) {
+  const texto = cep.trim();
+  if (somenteDigitos(texto).length !== 8 || texto.length > 9) {
+    return "Informe um CEP com 8 números, como 88000-000.";
+  }
+  return "";
+}
+
+function validarTextoMinimo(texto, tamanhoMinimo, mensagem) {
+  if (texto.trim().length < tamanhoMinimo) {
+    return mensagem;
+  }
+  return "";
+}

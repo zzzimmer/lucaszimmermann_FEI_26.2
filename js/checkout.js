@@ -1,5 +1,9 @@
-const etapas = ["etapa-resumo"];
+const etapas = ["etapa-resumo", "etapa-endereco"];
 const corpoDoResumo = document.getElementById("itens-resumo");
+const formularioEndereco = document.getElementById("form-endereco");
+const campoCep = document.getElementById("cep");
+const campoEndereco = document.getElementById("endereco");
+const campoCidade = document.getElementById("cidade");
 let usuarioLogado = null;
 
 function mostrarEtapa(idEtapa) {
@@ -33,6 +37,31 @@ function mostrarResumo() {
   document.getElementById("resumo-total").textContent = formatarPreco(subtotal);
 }
 
+function irParaEndereco() {
+  mostrarEtapa("etapa-endereco");
+}
+
+function voltarParaResumo() {
+  mostrarEtapa("etapa-resumo");
+}
+
+function confirmarEndereco(evento) {
+  evento.preventDefault();
+  const camposInvalidos = [];
+  if (!exibirValidacao(campoCep, validarCep(campoCep.value))) {
+    camposInvalidos.push(campoCep);
+  }
+  if (!exibirValidacao(campoEndereco, validarTextoMinimo(campoEndereco.value, 5, "Informe a rua e o número."))) {
+    camposInvalidos.push(campoEndereco);
+  }
+  if (!exibirValidacao(campoCidade, validarTextoMinimo(campoCidade.value, 2, "Informe a cidade."))) {
+    camposInvalidos.push(campoCidade);
+  }
+  if (focarPrimeiroInvalido(camposInvalidos)) {
+    mostrarEtapa("etapa-pagamento");
+  }
+}
+
 function iniciarCheckout() {
   usuarioLogado = exigirLogin();
   if (usuarioLogado === null) {
@@ -43,6 +72,9 @@ function iniciarCheckout() {
     return;
   }
   mostrarResumo();
+  document.getElementById("botao-ir-endereco").addEventListener("click", irParaEndereco);
+  document.getElementById("botao-voltar-resumo").addEventListener("click", voltarParaResumo);
+  formularioEndereco.addEventListener("submit", confirmarEndereco);
 }
 
 iniciarCheckout();

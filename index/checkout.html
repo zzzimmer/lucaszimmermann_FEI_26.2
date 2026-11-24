@@ -66,6 +66,25 @@
     <a href="carrinho.html" class="botao">← Voltar ao carrinho</a>
     <button id="botao-ir-endereco" type="button" class="botao">Continuar</button>
   </section>
+  <section class="cartao" id="etapa-endereco" hidden>
+    <h2>2. Endereço de entrega</h2>
+    <form id="form-endereco" action="#">
+      <fieldset>
+        <legend>Onde entregar</legend>
+        <label for="cep">CEP</label>
+        <input type="text" id="cep" placeholder="88000-000" inputmode="numeric" autocomplete="postal-code" maxlength="9" aria-describedby="erro-cep">
+        <p class="mensagem-erro" id="erro-cep"></p>
+        <label for="endereco">Rua e número</label>
+        <input type="text" id="endereco" placeholder="Rua Exemplo, 123" autocomplete="street-address" aria-describedby="erro-endereco">
+        <p class="mensagem-erro" id="erro-endereco"></p>
+        <label for="cidade">Cidade</label>
+        <input type="text" id="cidade" placeholder="Florianópolis" autocomplete="address-level2" aria-describedby="erro-cidade">
+        <p class="mensagem-erro" id="erro-cidade"></p>
+      </fieldset>
+      <button id="botao-voltar-resumo" type="button" class="botao">← Voltar</button>
+      <button type="submit" class="botao">Continuar</button>
+    </form>
+  </section>
 </main>
 <footer>
   <p>© 2026 Tralharia - Florianópolis, SC - contato@minhaloja.com</p>
