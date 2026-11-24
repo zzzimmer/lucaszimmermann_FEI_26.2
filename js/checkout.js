@@ -1,9 +1,15 @@
-const etapas = ["etapa-resumo", "etapa-endereco"];
+const etapas = ["etapa-resumo", "etapa-endereco", "etapa-pagamento"];
 const corpoDoResumo = document.getElementById("itens-resumo");
 const formularioEndereco = document.getElementById("form-endereco");
 const campoCep = document.getElementById("cep");
 const campoEndereco = document.getElementById("endereco");
 const campoCidade = document.getElementById("cidade");
+const formularioPagamento = document.getElementById("form-pagamento");
+const opcoesDePagamento = document.getElementsByName("forma");
+const dadosDoCartao = document.getElementById("dados-cartao");
+const campoNumeroCartao = document.getElementById("numero-cartao");
+const campoValidade = document.getElementById("validade-cartao");
+const campoCvv = document.getElementById("cvv");
 let usuarioLogado = null;
 
 function mostrarEtapa(idEtapa) {
@@ -62,6 +68,44 @@ function confirmarEndereco(evento) {
   }
 }
 
+function formaDePagamentoSelecionada() {
+  for (let i = 0; i < opcoesDePagamento.length; i++) {
+    if (opcoesDePagamento[i].checked) {
+      return opcoesDePagamento[i].value;
+    }
+  }
+  return "";
+}
+
+function mostrarCamposDoCartao() {
+  dadosDoCartao.hidden = formaDePagamentoSelecionada() !== "cartao";
+}
+
+function voltarParaEndereco() {
+  mostrarEtapa("etapa-endereco");
+}
+
+function validarCartao() {
+  const camposInvalidos = [];
+  if (!exibirValidacao(campoNumeroCartao, validarNumeroCartao(campoNumeroCartao.value))) {
+    camposInvalidos.push(campoNumeroCartao);
+  }
+  if (!exibirValidacao(campoValidade, validarValidadeCartao(campoValidade.value))) {
+    camposInvalidos.push(campoValidade);
+  }
+  if (!exibirValidacao(campoCvv, validarCvv(campoCvv.value))) {
+    camposInvalidos.push(campoCvv);
+  }
+  return focarPrimeiroInvalido(camposInvalidos);
+}
+
+function confirmarPagamento(evento) {
+  evento.preventDefault();
+  if (formaDePagamentoSelecionada() === "cartao" && !validarCartao()) {
+    return;
+  }
+}
+
 function iniciarCheckout() {
   usuarioLogado = exigirLogin();
   if (usuarioLogado === null) {
@@ -75,6 +119,11 @@ function iniciarCheckout() {
   document.getElementById("botao-ir-endereco").addEventListener("click", irParaEndereco);
   document.getElementById("botao-voltar-resumo").addEventListener("click", voltarParaResumo);
   formularioEndereco.addEventListener("submit", confirmarEndereco);
+  document.getElementById("botao-voltar-endereco").addEventListener("click", voltarParaEndereco);
+  for (let i = 0; i < opcoesDePagamento.length; i++) {
+    opcoesDePagamento[i].addEventListener("change", mostrarCamposDoCartao);
+  }
+  formularioPagamento.addEventListener("submit", confirmarPagamento);
 }
 
 iniciarCheckout();

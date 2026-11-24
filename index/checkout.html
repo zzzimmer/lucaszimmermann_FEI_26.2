@@ -85,6 +85,32 @@
       <button type="submit" class="botao">Continuar</button>
     </form>
   </section>
+  <section class="cartao" id="etapa-pagamento" hidden>
+    <h2>3. Pagamento</h2>
+    <form id="form-pagamento" action="#">
+      <fieldset>
+        <legend>Forma de pagamento</legend>
+        <label class="opcao-pagamento"><input type="radio" name="forma" value="pix" checked> Pix</label>
+        <label class="opcao-pagamento"><input type="radio" name="forma" value="cartao"> Cartão de crédito</label>
+        <label class="opcao-pagamento"><input type="radio" name="forma" value="boleto"> Boleto</label>
+      </fieldset>
+      <fieldset id="dados-cartao" hidden>
+        <legend>Dados do cartão</legend>
+        <label for="numero-cartao">Número do cartão</label>
+        <input type="text" id="numero-cartao" placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="cc-number" maxlength="23" aria-describedby="erro-numero-cartao">
+        <p class="mensagem-erro" id="erro-numero-cartao"></p>
+        <label for="validade-cartao">Validade (MM/AA)</label>
+        <input type="text" id="validade-cartao" placeholder="08/29" autocomplete="cc-exp" maxlength="5" aria-describedby="erro-validade-cartao">
+        <p class="mensagem-erro" id="erro-validade-cartao"></p>
+        <label for="cvv">CVV</label>
+        <input type="text" id="cvv" placeholder="123" inputmode="numeric" autocomplete="cc-csc" maxlength="4" aria-describedby="erro-cvv">
+        <p class="mensagem-erro" id="erro-cvv"></p>
+      </fieldset>
+      <p id="mensagem-pagamento" role="status"></p>
+      <button id="botao-voltar-endereco" type="button" class="botao">← Voltar</button>
+      <button type="submit" class="botao">Confirmar compra</button>
+    </form>
+  </section>
 </main>
 <footer>
   <p>© 2026 Tralharia - Florianópolis, SC - contato@minhaloja.com</p>
