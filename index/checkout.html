@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar compra - Tralharia</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/relatorios.css">
+  <link rel="stylesheet" href="../css/responsivo.css">
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/util.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/clientes.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/data/produtos.js" defer></script>
+  <script src="../js/produtos.js" defer></script>
+  <script src="../js/carrinho.js" defer></script>
+  <script src="../js/compras.js" defer></script>
+  <script src="../js/checkout.js" defer></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Menu principal">
+    <a class="marca-loja" href="../index.html">Tralharia</a>
+    <input type="checkbox" id="menu-check" aria-label="Abrir menu">
+    <label for="menu-check" class="botao-menu" aria-hidden="true">☰</label>
+    <ul>
+      <li><a href="loja.html">Loja</a></li>
+      <li><a href="loja.html?categoria=vestuario">Vestuário</a></li>
+      <li><a href="loja.html?categoria=eletronicos">Eletrônicos</a></li>
+      <li><a href="loja.html?categoria=acessorios">Acessórios</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+      <li class="menu-conta">
+        <details>
+          <summary id="menu-saudacao">Conta</summary>
+          <ul class="submenu">
+            <li class="so-visitante"><a href="login.html">Entrar</a></li>
+            <li class="so-visitante"><a href="cadastro.html">Cadastrar</a></li>
+            <li class="so-logado" hidden><a href="perfil.html">Meu perfil</a></li>
+            <li class="so-admin" hidden><a href="../admin.html">Relatórios</a></li>
+            <li class="so-logado" hidden><a href="../index.html" id="link-sair">Sair</a></li>
+          </ul>
+        </details>
+      </li>
+      <li><a href="contato.html">Contato</a></li>
+      <li><a href="carrinho.html">Carrinho <span id="contador-carrinho" class="badge">0</span></a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <h1>Finalizar compra</h1>
+  <section class="cartao" id="etapa-resumo">
+    <h2>1. Resumo do pedido</h2>
+    <table id="tabela-resumo">
+      <thead>
+        <tr><th scope="col">Produto</th><th scope="col">Quantidade</th><th scope="col">Preço unitário</th><th scope="col">Subtotal</th></tr>
+      </thead>
+      <tbody id="itens-resumo"></tbody>
+    </table>
+    <p><strong>Subtotal:</strong> <span id="resumo-subtotal">R$ 0,00</span></p>
+    <p><strong>Desconto:</strong> <span id="resumo-desconto">R$ 0,00</span></p>
+    <p><strong>Frete:</strong> <span id="resumo-frete">R$ 0,00</span></p>
+    <p><strong>Total:</strong> <span id="resumo-total">R$ 0,00</span></p>
+    <a href="carrinho.html" class="botao">← Voltar ao carrinho</a>
+    <button id="botao-ir-endereco" type="button" class="botao">Continuar</button>
+  </section>
+</main>
+<footer>
+  <p>© 2026 Tralharia - Florianópolis, SC - contato@minhaloja.com</p>
+</footer>
+</body>
+</html>

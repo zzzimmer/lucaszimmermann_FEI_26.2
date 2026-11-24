@@ -63,7 +63,14 @@ function mostrarCarrinho() {
   }
   textoTotal.textContent = formatarPreco(total);
   avisoCarrinhoVazio.hidden = itens.length > 0;
+  botaoFinalizar.disabled = itens.length === 0;
 }
 
-botaoFinalizar.addEventListener("click", exigirLogin);
+function irParaCheckout() {
+  if (exigirLogin() !== null) {
+    window.location.href = "checkout.html";
+  }
+}
+
+botaoFinalizar.addEventListener("click", irParaCheckout);
 mostrarCarrinho();
