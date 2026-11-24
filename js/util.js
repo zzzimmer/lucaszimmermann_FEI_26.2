@@ -239,3 +239,54 @@ function validarTextoMinimo(texto, tamanhoMinimo, mensagem) {
   }
   return "";
 }
+
+function validarNumeroCartao(numero) {
+  const digitos = somenteDigitos(numero);
+  if (digitos.length < 13 || digitos.length > 19) {
+    return "O número do cartão deve ter de 13 a 19 números.";
+  }
+  let soma = 0;
+  let dobrar = false;
+  for (let i = digitos.length - 1; i >= 0; i--) {
+    let digito = Number(digitos[i]);
+    if (dobrar) {
+      digito = digito * 2;
+      if (digito > 9) {
+        digito = digito - 9;
+      }
+    }
+    soma = soma + digito;
+    dobrar = !dobrar;
+  }
+  if (soma % 10 !== 0) {
+    return "Número de cartão inválido.";
+  }
+  return "";
+}
+
+function validarValidadeCartao(validade) {
+  const partes = validade.trim().split("/");
+  if (partes.length !== 2 || partes[0].length !== 2 || partes[1].length !== 2) {
+    return "Use o formato MM/AA, como 08/29.";
+  }
+  const mes = Number(partes[0]);
+  const ano = 2000 + Number(partes[1]);
+  if (isNaN(mes) || isNaN(ano) || mes < 1 || mes > 12) {
+    return "Validade inválida.";
+  }
+  const hoje = new Date();
+  const anoAtual = hoje.getFullYear();
+  const mesAtual = hoje.getMonth() + 1;
+  if (ano < anoAtual || (ano === anoAtual && mes < mesAtual)) {
+    return "Cartão vencido.";
+  }
+  return "";
+}
+
+function validarCvv(cvv) {
+  const texto = cvv.trim();
+  if (texto.length < 3 || texto.length > 4 || somenteDigitos(texto) !== texto) {
+    return "O CVV deve ter 3 ou 4 números.";
+  }
+  return "";
+}
