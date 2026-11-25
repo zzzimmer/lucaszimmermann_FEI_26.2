@@ -116,6 +116,11 @@ function confirmarPagamento(evento) {
     endereco: campoEndereco.value.trim(),
     cidade: campoCidade.value.trim()
   };
+  const erroDeEstoque = verificarEstoque(lerItensDoCarrinho(usuarioLogado.id));
+  if (erroDeEstoque !== "") {
+    mensagemPagamento.textContent = erroDeEstoque;
+    return;
+  }
   const compra = registrarCompra(usuarioLogado, endereco, pagamento);
   if (compra === null) {
     mensagemPagamento.textContent = "Não foi possível registrar a compra. Tente novamente.";

@@ -21,6 +21,19 @@ function gerarIdCompra() {
   return "CP" + String(contadores.compras).padStart(3, "0");
 }
 
+function verificarEstoque(itens) {
+  for (let i = 0; i < itens.length; i++) {
+    const produto = buscarProdutoPorId(itens[i].idProduto);
+    if (produto === null) {
+      return "Um dos produtos do carrinho não está mais disponível.";
+    }
+    if (itens[i].quantidade > estoqueAtual(produto)) {
+      return "Estoque insuficiente para " + produto.nome + ": restam " + estoqueAtual(produto) + ". Ajuste o carrinho.";
+    }
+  }
+  return "";
+}
+
 function registrarCompra(usuario, endereco, pagamento) {
   const itens = lerItensDoCarrinho(usuario.id);
   const itensDaCompra = [];
@@ -54,6 +67,7 @@ function registrarCompra(usuario, endereco, pagamento) {
   if (!salvarDados(CHAVE_COMPRAS, compras)) {
     return null;
   }
+  darBaixaNoEstoque(itens);
   salvarItensDoCarrinho(usuario.id, []);
   return compra;
 }
