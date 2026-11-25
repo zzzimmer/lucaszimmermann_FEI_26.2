@@ -47,7 +47,10 @@ function cpfJaCadastrado(cpf, idIgnorado) {
 }
 
 function gerarIdCliente() {
-  const contadores = lerDados(CHAVE_CONTADORES, { clientes: 0 });
+  const contadores = lerDados(CHAVE_CONTADORES, {});
+  if (contadores.clientes === undefined) {
+    contadores.clientes = 0;
+  }
   contadores.clientes = contadores.clientes + 1;
   salvarDados(CHAVE_CONTADORES, contadores);
   return formatarIdCliente(contadores.clientes);

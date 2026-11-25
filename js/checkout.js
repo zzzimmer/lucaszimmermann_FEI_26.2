@@ -10,6 +10,7 @@ const dadosDoCartao = document.getElementById("dados-cartao");
 const campoNumeroCartao = document.getElementById("numero-cartao");
 const campoValidade = document.getElementById("validade-cartao");
 const campoCvv = document.getElementById("cvv");
+const mensagemPagamento = document.getElementById("mensagem-pagamento");
 let usuarioLogado = null;
 
 function mostrarEtapa(idEtapa) {
@@ -101,9 +102,26 @@ function validarCartao() {
 
 function confirmarPagamento(evento) {
   evento.preventDefault();
-  if (formaDePagamentoSelecionada() === "cartao" && !validarCartao()) {
+  const forma = formaDePagamentoSelecionada();
+  const pagamento = { forma: forma };
+  if (forma === "cartao") {
+    if (!validarCartao()) {
+      return;
+    }
+    const digitos = somenteDigitos(campoNumeroCartao.value);
+    pagamento.ultimosDigitos = digitos.substring(digitos.length - 4);
+  }
+  const endereco = {
+    cep: somenteDigitos(campoCep.value),
+    endereco: campoEndereco.value.trim(),
+    cidade: campoCidade.value.trim()
+  };
+  const compra = registrarCompra(usuarioLogado, endereco, pagamento);
+  if (compra === null) {
+    mensagemPagamento.textContent = "Não foi possível registrar a compra. Tente novamente.";
     return;
   }
+  mensagemPagamento.textContent = "Compra " + compra.id + " registrada.";
 }
 
 function iniciarCheckout() {
