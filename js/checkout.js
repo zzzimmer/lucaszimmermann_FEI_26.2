@@ -1,4 +1,4 @@
-const etapas = ["etapa-resumo", "etapa-endereco", "etapa-pagamento"];
+const etapas = ["etapa-resumo", "etapa-endereco", "etapa-pagamento", "etapa-confirmacao"];
 const corpoDoResumo = document.getElementById("itens-resumo");
 const formularioEndereco = document.getElementById("form-endereco");
 const campoCep = document.getElementById("cep");
@@ -100,6 +100,23 @@ function validarCartao() {
   return focarPrimeiroInvalido(camposInvalidos);
 }
 
+function nomeDaFormaDePagamento(pagamento) {
+  if (pagamento.forma === "cartao") {
+    return "Cartão de crédito terminado em " + pagamento.ultimosDigitos;
+  }
+  if (pagamento.forma === "boleto") {
+    return "Boleto";
+  }
+  return "Pix";
+}
+
+function mostrarConfirmacao(compra) {
+  document.getElementById("numero-pedido").textContent = compra.id;
+  document.getElementById("total-pedido").textContent = formatarPreco(compra.total);
+  document.getElementById("forma-pedido").textContent = nomeDaFormaDePagamento(compra.pagamento);
+  mostrarEtapa("etapa-confirmacao");
+}
+
 function confirmarPagamento(evento) {
   evento.preventDefault();
   const forma = formaDePagamentoSelecionada();
@@ -126,7 +143,7 @@ function confirmarPagamento(evento) {
     mensagemPagamento.textContent = "Não foi possível registrar a compra. Tente novamente.";
     return;
   }
-  mensagemPagamento.textContent = "Compra " + compra.id + " registrada.";
+  mostrarConfirmacao(compra);
 }
 
 function iniciarCheckout() {
