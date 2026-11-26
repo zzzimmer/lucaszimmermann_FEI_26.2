@@ -290,3 +290,7 @@ function validarCvv(cvv) {
   }
   return "";
 }
+
+function normalizarTexto(texto) {
+  return texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}

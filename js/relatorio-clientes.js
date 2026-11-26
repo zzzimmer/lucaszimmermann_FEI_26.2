@@ -1,5 +1,6 @@
 const CLIENTES_POR_PAGINA = 10;
 const corpoDosClientes = document.getElementById("corpo-clientes");
+const campoBuscaClientes = document.getElementById("busca-clientes");
 let paginaDeClientes = 1;
 let colunaDeOrdenacao = "id";
 let ordemCrescente = true;
@@ -13,6 +14,52 @@ function listarSomenteClientes() {
     }
   }
   return resultado;
+}
+
+function clienteCombinaComBusca(cliente, termo) {
+  if (termo === "") {
+    return true;
+  }
+  const termoNormalizado = normalizarTexto(termo);
+  if (normalizarTexto(cliente.nome).includes(termoNormalizado)) {
+    return true;
+  }
+  if (normalizarTexto(cliente.id).includes(termoNormalizado)) {
+    return true;
+  }
+  if (normalizarTexto(cliente.email).includes(termoNormalizado)) {
+    return true;
+  }
+  const termoSemMascara = termo.replaceAll(".", "").replaceAll("-", "");
+  if (somenteDigitos(termoSemMascara) === termoSemMascara && cliente.cpf.includes(termoSemMascara)) {
+    return true;
+  }
+  return false;
+}
+
+function filtrarClientes() {
+  const termo = campoBuscaClientes.value.trim();
+  const todos = listarSomenteClientes();
+  const resultado = [];
+  for (let i = 0; i < todos.length; i++) {
+    if (clienteCombinaComBusca(todos[i], termo)) {
+      resultado.push(todos[i]);
+    }
+  }
+  return resultado;
+}
+
+function criarCelulaDestacada(texto, termo) {
+  const celula = document.createElement("td");
+  const posicao = normalizarTexto(texto).indexOf(normalizarTexto(termo));
+  if (termo === "" || posicao === -1) {
+    celula.textContent = texto;
+    return celula;
+  }
+  const destaque = document.createElement("mark");
+  destaque.textContent = texto.substring(posicao, posicao + termo.length);
+  celula.append(texto.substring(0, posicao), destaque, texto.substring(posicao + termo.length));
+  return celula;
 }
 
 function criarCelulaDeTexto(texto) {
@@ -29,12 +76,13 @@ function situacaoDoCliente(cliente) {
 }
 
 function criarLinhaDeCliente(cliente) {
+  const termo = campoBuscaClientes.value.trim();
   const linha = document.createElement("tr");
   linha.append(
-    criarCelulaDeTexto(cliente.id),
-    criarCelulaDeTexto(cliente.nome),
-    criarCelulaDeTexto(cliente.email),
-    criarCelulaDeTexto(formatarCpf(cliente.cpf)),
+    criarCelulaDestacada(cliente.id, termo),
+    criarCelulaDestacada(cliente.nome, termo),
+    criarCelulaDestacada(cliente.email, termo),
+    criarCelulaDestacada(formatarCpf(cliente.cpf), termo),
     criarCelulaDeTexto(situacaoDoCliente(cliente))
   );
   return linha;
@@ -62,7 +110,7 @@ function ordenarPorColuna(evento) {
 }
 
 function mostrarClientes() {
-  const clientes = listarSomenteClientes();
+  const clientes = filtrarClientes();
   clientes.sort(compararClientes);
   let totalDePaginas = Math.ceil(clientes.length / CLIENTES_POR_PAGINA);
   if (totalDePaginas < 1) {
@@ -94,7 +142,18 @@ function irParaProximaPagina() {
   mostrarClientes();
 }
 
+function buscarClientes() {
+  paginaDeClientes = 1;
+  mostrarClientes();
+}
+
+function impedirEnvioDoFormulario(evento) {
+  evento.preventDefault();
+}
+
 function iniciarRelatorioDeClientes() {
+  campoBuscaClientes.addEventListener("input", buscarClientes);
+  document.getElementById("form-busca-clientes").addEventListener("submit", impedirEnvioDoFormulario);
   const botoesDeOrdenar = document.getElementsByClassName("botao-ordenar");
   for (let i = 0; i < botoesDeOrdenar.length; i++) {
     botoesDeOrdenar[i].addEventListener("click", ordenarPorColuna);
