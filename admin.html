@@ -10,9 +10,11 @@
   <link rel="stylesheet" href="css/relatorios.css">
   <link rel="stylesheet" href="css/responsivo.css">
   <script src="js/storage.js" defer></script>
+  <script src="js/util.js" defer></script>
   <script src="js/clientes.js" defer></script>
   <script src="js/auth.js" defer></script>
   <script src="js/carrinho.js" defer></script>
+  <script src="js/relatorio-clientes.js" defer></script>
   <script src="js/relatorios.js" defer></script>
 </head>
 <body>
@@ -50,18 +52,17 @@
   <section class="cartao">
     <h2>Relatório de clientes</h2>
     <table id="tabela-clientes">
-      <caption>Clientes cadastrados (exemplo)</caption>
+      <caption>Total de clientes: <span id="total-clientes">0</span></caption>
       <thead>
-        <tr><th scope="col">ID</th><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">CPF</th></tr>
+        <tr><th scope="col">ID</th><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">CPF</th><th scope="col">Situação</th></tr>
       </thead>
-      <tbody>
-        <tr><td>C001</td><td>Maria da Silva</td><td>maria@exemplo.com</td><td>123.456.789-09</td></tr>
-        <tr><td>C002</td><td>João Pereira</td><td>joao@exemplo.com</td><td>234.567.890-12</td></tr>
-        <tr><td>C003</td><td>Ana Souza</td><td>ana@exemplo.com</td><td>345.678.901-23</td></tr>
-        <tr><td>C004</td><td>Carlos Lima</td><td>carlos@exemplo.com</td><td>456.789.012-34</td></tr>
-        <tr><td>C005</td><td>Beatriz Costa</td><td>beatriz@exemplo.com</td><td>567.890.123-45</td></tr>
-      </tbody>
+      <tbody id="corpo-clientes"></tbody>
     </table>
+    <div class="paginacao">
+      <button id="pagina-anterior" type="button" class="botao">← Anterior</button>
+      <span id="texto-pagina">Página 1 de 1</span>
+      <button id="pagina-seguinte" type="button" class="botao">Próxima →</button>
+    </div>
   </section>
   <section class="cartao bloco-tabela">
     <h2>Relatório e busca de compras</h2>

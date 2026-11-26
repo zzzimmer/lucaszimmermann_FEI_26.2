@@ -1,1 +1,9 @@
-exigirAdmin();
+function iniciarAreaAdministrativa() {
+  const administrador = exigirAdmin();
+  if (administrador === null) {
+    return;
+  }
+  iniciarRelatorioDeClientes();
+}
+
+iniciarAreaAdministrativa();
