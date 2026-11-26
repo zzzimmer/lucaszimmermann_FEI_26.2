@@ -7,3 +7,6 @@ tbody tr:hover { background: #eaf2f6; }
 
 .cabecalho-admin, .rodape-admin { background: #333; }
 .cabecalho-admin p { margin: 0; padding: .5rem; color: #fff; text-align: center; }
+
+.paginacao { margin-top: 1rem; }
+.botao-ordenar { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }

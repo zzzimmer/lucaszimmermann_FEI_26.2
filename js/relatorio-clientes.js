@@ -1,6 +1,8 @@
 const CLIENTES_POR_PAGINA = 10;
 const corpoDosClientes = document.getElementById("corpo-clientes");
 let paginaDeClientes = 1;
+let colunaDeOrdenacao = "id";
+let ordemCrescente = true;
 
 function listarSomenteClientes() {
   const todos = listarClientes();
@@ -38,8 +40,30 @@ function criarLinhaDeCliente(cliente) {
   return linha;
 }
 
+function compararClientes(clienteA, clienteB) {
+  const valorA = String(clienteA[colunaDeOrdenacao]);
+  const valorB = String(clienteB[colunaDeOrdenacao]);
+  let resultado = valorA.localeCompare(valorB);
+  if (!ordemCrescente) {
+    resultado = -resultado;
+  }
+  return resultado;
+}
+
+function ordenarPorColuna(evento) {
+  const coluna = evento.currentTarget.dataset.coluna;
+  if (coluna === colunaDeOrdenacao) {
+    ordemCrescente = !ordemCrescente;
+  } else {
+    colunaDeOrdenacao = coluna;
+    ordemCrescente = true;
+  }
+  mostrarClientes();
+}
+
 function mostrarClientes() {
   const clientes = listarSomenteClientes();
+  clientes.sort(compararClientes);
   let totalDePaginas = Math.ceil(clientes.length / CLIENTES_POR_PAGINA);
   if (totalDePaginas < 1) {
     totalDePaginas = 1;
@@ -71,6 +95,10 @@ function irParaProximaPagina() {
 }
 
 function iniciarRelatorioDeClientes() {
+  const botoesDeOrdenar = document.getElementsByClassName("botao-ordenar");
+  for (let i = 0; i < botoesDeOrdenar.length; i++) {
+    botoesDeOrdenar[i].addEventListener("click", ordenarPorColuna);
+  }
   document.getElementById("pagina-anterior").addEventListener("click", irParaPaginaAnterior);
   document.getElementById("pagina-seguinte").addEventListener("click", irParaProximaPagina);
   mostrarClientes();
