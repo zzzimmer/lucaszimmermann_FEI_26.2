@@ -71,3 +71,40 @@ function registrarCompra(usuario, endereco, pagamento) {
   salvarItensDoCarrinho(usuario.id, []);
   return compra;
 }
+
+function nomeDaFormaDePagamento(pagamento) {
+  if (pagamento.forma === "cartao") {
+    return "Cartão de crédito terminado em " + pagamento.ultimosDigitos;
+  }
+  if (pagamento.forma === "boleto") {
+    return "Boleto";
+  }
+  return "Pix";
+}
+
+function buscarCompraPorId(idCompra) {
+  const compras = listarCompras();
+  for (let i = 0; i < compras.length; i++) {
+    if (compras[i].id === idCompra) {
+      return compras[i];
+    }
+  }
+  return null;
+}
+
+function alterarStatusDaCompra(idCompra, novoStatus) {
+  const compras = listarCompras();
+  for (let i = 0; i < compras.length; i++) {
+    if (compras[i].id === idCompra) {
+      if (compras[i].status === "Cancelado") {
+        return "Uma compra cancelada não pode mudar de status.";
+      }
+      if (novoStatus === "Cancelado") {
+        devolverAoEstoque(compras[i].itens);
+      }
+      compras[i].status = novoStatus;
+    }
+  }
+  salvarDados(CHAVE_COMPRAS, compras);
+  return "";
+}

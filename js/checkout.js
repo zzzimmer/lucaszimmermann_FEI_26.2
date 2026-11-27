@@ -100,16 +100,6 @@ function validarCartao() {
   return focarPrimeiroInvalido(camposInvalidos);
 }
 
-function nomeDaFormaDePagamento(pagamento) {
-  if (pagamento.forma === "cartao") {
-    return "Cartão de crédito terminado em " + pagamento.ultimosDigitos;
-  }
-  if (pagamento.forma === "boleto") {
-    return "Boleto";
-  }
-  return "Pix";
-}
-
 function mostrarConfirmacao(compra) {
   document.getElementById("numero-pedido").textContent = compra.id;
   document.getElementById("total-pedido").textContent = formatarPreco(compra.total);

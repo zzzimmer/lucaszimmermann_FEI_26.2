@@ -26,6 +26,17 @@ function darBaixaNoEstoque(itens) {
   return salvarDados(CHAVE_ESTOQUE, estoques);
 }
 
+function devolverAoEstoque(itens) {
+  const estoques = lerDados(CHAVE_ESTOQUE, {});
+  for (let i = 0; i < itens.length; i++) {
+    const produto = buscarProdutoPorId(itens[i].idProduto);
+    if (produto !== null) {
+      estoques[produto.id] = estoqueAtual(produto) + itens[i].quantidade;
+    }
+  }
+  return salvarDados(CHAVE_ESTOQUE, estoques);
+}
+
 function formatarPreco(valor) {
   return "R$ " + valor.toFixed(2).replace(".", ",");
 }

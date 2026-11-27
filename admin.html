@@ -113,12 +113,31 @@
     <table id="tabela-compras">
       <caption>Compras encontradas: <span id="quantidade-compras">0</span></caption>
       <thead>
-        <tr><th scope="col">ID</th><th scope="col">Cliente</th><th scope="col">Produtos</th><th scope="col">Qtd.</th><th scope="col">Valor total</th><th scope="col">Data</th><th scope="col">Status</th></tr>
+        <tr><th scope="col">ID</th><th scope="col">Cliente</th><th scope="col">Produtos</th><th scope="col">Qtd.</th><th scope="col">Valor total</th><th scope="col">Data</th><th scope="col">Status</th><th scope="col">Ação</th></tr>
       </thead>
       <tbody id="corpo-compras"></tbody>
     </table>
     <p><strong>Soma dos valores:</strong> <span id="soma-compras">R$ 0,00</span></p>
   </section>
+  <dialog id="dialogo-compra" aria-labelledby="titulo-compra">
+    <h2 id="titulo-compra">Compra</h2>
+    <p id="compra-cliente"></p>
+    <p id="compra-data"></p>
+    <p id="compra-endereco"></p>
+    <p id="compra-pagamento"></p>
+    <ul id="compra-itens"></ul>
+    <p id="compra-total"></p>
+    <label for="compra-status">Status</label>
+    <select id="compra-status">
+      <option>Pago</option>
+      <option>Enviado</option>
+      <option>Entregue</option>
+      <option>Cancelado</option>
+    </select>
+    <p id="compra-mensagem" role="status"></p>
+    <button id="botao-fechar-compra" type="button" class="botao">Fechar</button>
+    <button id="botao-salvar-status" type="button" class="botao">Salvar status</button>
+  </dialog>
 </main>
 <footer class="rodape-admin">
   <p>Tralharia — Área administrativa — Administrador: Admin (exemplo)</p>
