@@ -117,6 +117,7 @@ function salvarStatusDaCompra() {
   mensagem.textContent = "Status salvo.";
   campoStatus.disabled = campoStatus.value === "Cancelado";
   mostrarCompras();
+  mostrarPainel();
 }
 
 function fecharDetalhesDaCompra() {

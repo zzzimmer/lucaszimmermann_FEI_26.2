@@ -10,3 +10,7 @@ tbody tr:hover { background: #eaf2f6; }
 
 .paginacao { margin-top: 1rem; }
 .botao-ordenar { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: bold; cursor: pointer; }
+.indicadores { padding-left: 1.2rem; }
+.grafico-linha { display: flex; align-items: center; gap: .5rem; margin-bottom: .3rem; }
+.grafico-rotulo { width: 3.5rem; }
+.grafico-barra { height: 1.2rem; background: var(--cor-principal); }

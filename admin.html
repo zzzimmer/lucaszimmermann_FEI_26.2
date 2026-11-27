@@ -54,6 +54,19 @@
 <main>
   <h1>Relatórios</h1>
   <section class="cartao">
+    <h2>Painel de indicadores</h2>
+    <ul class="indicadores">
+      <li>Total de clientes: <strong id="indicador-clientes">0</strong></li>
+      <li>Total de compras: <strong id="indicador-compras">0</strong></li>
+      <li>Faturamento: <strong id="indicador-faturamento">R$ 0,00</strong></li>
+      <li>Ticket médio: <strong id="indicador-ticket">R$ 0,00</strong></li>
+    </ul>
+    <h3>5 produtos mais vendidos</h3>
+    <ol id="mais-vendidos"></ol>
+    <h3>Vendas por dia</h3>
+    <div id="grafico-vendas"></div>
+  </section>
+  <section class="cartao">
     <h2>Relatório de clientes</h2>
     <form id="form-busca-clientes" action="#" class="filtros">
       <label for="busca-clientes">Buscar por nome, ID, e-mail ou CPF</label>
