@@ -75,6 +75,28 @@ function situacaoDoCliente(cliente) {
   return "Ativo";
 }
 
+function alternarBloqueio(idCliente) {
+  const cliente = buscarClientePorId(idCliente);
+  cliente.bloqueado = cliente.bloqueado !== true;
+  atualizarCliente(cliente);
+  mostrarClientes();
+}
+
+function criarBotaoDeBloqueio(cliente) {
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "botao-remover";
+  if (cliente.bloqueado === true) {
+    botao.textContent = "Desbloquear";
+  } else {
+    botao.textContent = "Bloquear";
+  }
+  botao.addEventListener("click", function () {
+    alternarBloqueio(cliente.id);
+  });
+  return botao;
+}
+
 function criarLinhaDeCliente(cliente) {
   const termo = campoBuscaClientes.value.trim();
   const linha = document.createElement("tr");
@@ -85,6 +107,9 @@ function criarLinhaDeCliente(cliente) {
     criarCelulaDestacada(formatarCpf(cliente.cpf), termo),
     criarCelulaDeTexto(situacaoDoCliente(cliente))
   );
+  const celulaDaAcao = document.createElement("td");
+  celulaDaAcao.append(criarBotaoDeBloqueio(cliente));
+  linha.append(celulaDaAcao);
   return linha;
 }
 
