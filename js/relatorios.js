@@ -4,6 +4,7 @@ function iniciarAreaAdministrativa() {
     return;
   }
   iniciarRelatorioDeClientes();
+  iniciarRelatorioDeCompras();
 }
 
 iniciarAreaAdministrativa();

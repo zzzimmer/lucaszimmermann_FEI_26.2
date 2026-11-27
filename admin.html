@@ -14,7 +14,11 @@
   <script src="js/clientes.js" defer></script>
   <script src="js/auth.js" defer></script>
   <script src="js/carrinho.js" defer></script>
+  <script src="js/data/produtos.js" defer></script>
+  <script src="js/produtos.js" defer></script>
+  <script src="js/compras.js" defer></script>
   <script src="js/relatorio-clientes.js" defer></script>
+  <script src="js/relatorio-compras.js" defer></script>
   <script src="js/relatorios.js" defer></script>
 </head>
 <body>
@@ -76,41 +80,44 @@
         <div class="campos-filtro">
           <div>
             <label for="busca-id">ID da compra</label>
-            <input type="text" id="busca-id" placeholder="P001">
+            <input type="text" id="busca-id" placeholder="CP001">
           </div>
           <div>
             <label for="busca-cliente">Cliente</label>
-            <input type="text" id="busca-cliente" placeholder="Nome do cliente">
-          </div>
-          <div>
-            <label for="busca-data">Data</label>
-            <input type="date" id="busca-data">
-          </div>
-          <div>
-            <label for="busca-valor">Valor total (R$)</label>
-            <input type="number" id="busca-valor" min="0" step="0.01" placeholder="0,00">
+            <input type="text" id="busca-cliente" placeholder="Nome, ID ou e-mail">
           </div>
           <div>
             <label for="busca-produto">Produto</label>
             <input type="text" id="busca-produto" placeholder="Nome do produto">
           </div>
+          <div>
+            <label for="busca-data-inicial">Data inicial</label>
+            <input type="date" id="busca-data-inicial">
+          </div>
+          <div>
+            <label for="busca-data-final">Data final</label>
+            <input type="date" id="busca-data-final">
+          </div>
+          <div>
+            <label for="busca-valor-minimo">Valor mínimo (R$)</label>
+            <input type="number" id="busca-valor-minimo" min="0" step="0.01" placeholder="0,00">
+          </div>
+          <div>
+            <label for="busca-valor-maximo">Valor máximo (R$)</label>
+            <input type="number" id="busca-valor-maximo" min="0" step="0.01" placeholder="1000,00">
+          </div>
         </div>
       </fieldset>
-      <button id="botao-buscar" type="button" class="botao">Buscar</button>
+      <button id="botao-limpar-filtros" type="button" class="botao">Limpar filtros</button>
     </form>
     <table id="tabela-compras">
-      <caption>Compras realizadas (exemplo)</caption>
+      <caption>Compras encontradas: <span id="quantidade-compras">0</span></caption>
       <thead>
-        <tr><th scope="col">ID</th><th scope="col">Cliente</th><th scope="col">Produtos</th><th scope="col">Qtd.</th><th scope="col">Valor total</th><th scope="col">Data</th></tr>
+        <tr><th scope="col">ID</th><th scope="col">Cliente</th><th scope="col">Produtos</th><th scope="col">Qtd.</th><th scope="col">Valor total</th><th scope="col">Data</th><th scope="col">Status</th></tr>
       </thead>
-      <tbody>
-        <tr><td>P001</td><td>Maria da Silva</td><td>Camiseta</td><td>2</td><td>R$ 100,00</td><td>05/09/2026</td></tr>
-        <tr><td>P002</td><td>João Pereira</td><td>Teclado, Mouse</td><td>2</td><td>R$ 160,00</td><td>12/09/2026</td></tr>
-        <tr><td>P003</td><td>Ana Souza</td><td>Telefone</td><td>1</td><td>R$ 850,00</td><td>20/09/2026</td></tr>
-        <tr><td>P004</td><td>Carlos Lima</td><td>Jaqueta, Boné</td><td>2</td><td>R$ 265,00</td><td>02/10/2026</td></tr>
-        <tr><td>P005</td><td>Beatriz Costa</td><td>Mochila</td><td>1</td><td>R$ 130,00</td><td>05/10/2026</td></tr>
-      </tbody>
+      <tbody id="corpo-compras"></tbody>
     </table>
+    <p><strong>Soma dos valores:</strong> <span id="soma-compras">R$ 0,00</span></p>
   </section>
 </main>
 <footer class="rodape-admin">
