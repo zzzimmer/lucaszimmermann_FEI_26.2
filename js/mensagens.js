@@ -14,3 +14,13 @@ function salvarMensagem(nome, email, texto) {
   });
   return salvarDados(CHAVE_MENSAGENS, mensagens);
 }
+
+function marcarMensagemComoLida(idMensagem) {
+  const mensagens = listarMensagens();
+  for (let i = 0; i < mensagens.length; i++) {
+    if (mensagens[i].id === idMensagem) {
+      mensagens[i].lida = true;
+    }
+  }
+  return salvarDados(CHAVE_MENSAGENS, mensagens);
+}

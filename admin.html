@@ -19,6 +19,8 @@
   <script src="js/compras.js" defer></script>
   <script src="js/relatorio-clientes.js" defer></script>
   <script src="js/relatorio-compras.js" defer></script>
+  <script src="js/mensagens.js" defer></script>
+  <script src="js/relatorio-mensagens.js" defer></script>
   <script src="js/relatorios.js" defer></script>
 </head>
 <body>
@@ -131,6 +133,16 @@
       <tbody id="corpo-compras"></tbody>
     </table>
     <p><strong>Soma dos valores:</strong> <span id="soma-compras">R$ 0,00</span></p>
+  </section>
+  <section class="cartao bloco-tabela">
+    <h2>Mensagens de contato</h2>
+    <table id="tabela-mensagens">
+      <caption>Mensagens não lidas: <span id="total-nao-lidas">0</span></caption>
+      <thead>
+        <tr><th scope="col">Data</th><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Mensagem</th><th scope="col">Situação</th><th scope="col">Ação</th></tr>
+      </thead>
+      <tbody id="corpo-mensagens"></tbody>
+    </table>
   </section>
   <dialog id="dialogo-compra" aria-labelledby="titulo-compra">
     <h2 id="titulo-compra">Compra</h2>

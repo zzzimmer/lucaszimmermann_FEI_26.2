@@ -98,6 +98,7 @@ function iniciarAreaAdministrativa() {
   mostrarPainel();
   iniciarRelatorioDeClientes();
   iniciarRelatorioDeCompras();
+  mostrarMensagens();
 }
 
 iniciarAreaAdministrativa();
