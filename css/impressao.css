@@ -1,0 +1,4 @@
+nav, form, dialog, .botao, .botao-remover, .paginacao { display: none; }
+.cabecalho-admin, .rodape-admin { background: none; color: #000; }
+.cabecalho-admin p { color: #000; }
+.cartao { box-shadow: none; }

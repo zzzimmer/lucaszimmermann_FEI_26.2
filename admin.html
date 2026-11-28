@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/componentes.css">
   <link rel="stylesheet" href="css/relatorios.css">
   <link rel="stylesheet" href="css/responsivo.css">
+  <link rel="stylesheet" href="css/impressao.css" media="print">
   <script src="js/storage.js" defer></script>
   <script src="js/util.js" defer></script>
   <script src="js/clientes.js" defer></script>
@@ -51,10 +52,11 @@
       <li><a href="index/carrinho.html">Carrinho <span id="contador-carrinho" class="badge">0</span></a></li>
     </ul>
   </nav>
-  <p>Área administrativa — Relatório emitido em 10/11/2026 às 14:00</p>
+  <p>Área administrativa — Relatório emitido em <span id="data-emissao">10/11/2026 às 14:00</span></p>
 </header>
 <main>
   <h1>Relatórios</h1>
+  <button id="botao-imprimir" type="button" class="botao">Imprimir / salvar em PDF</button>
   <section class="cartao">
     <h2>Painel de indicadores</h2>
     <ul class="indicadores">
@@ -86,6 +88,7 @@
       <span id="texto-pagina">Página 1 de 1</span>
       <button id="pagina-seguinte" type="button" class="botao">Próxima →</button>
     </div>
+    <button id="botao-exportar-clientes" type="button" class="botao">Exportar clientes (CSV)</button>
   </section>
   <section class="cartao bloco-tabela">
     <h2>Relatório e busca de compras</h2>
@@ -133,6 +136,7 @@
       <tbody id="corpo-compras"></tbody>
     </table>
     <p><strong>Soma dos valores:</strong> <span id="soma-compras">R$ 0,00</span></p>
+    <button id="botao-exportar-compras" type="button" class="botao">Exportar compras (CSV)</button>
   </section>
   <section class="cartao bloco-tabela">
     <h2>Mensagens de contato</h2>
@@ -165,7 +169,7 @@
   </dialog>
 </main>
 <footer class="rodape-admin">
-  <p>Tralharia — Área administrativa — Administrador: Admin (exemplo)</p>
+  <p>Tralharia — Área administrativa — Administrador responsável: <span id="admin-responsavel">Admin (exemplo)</span></p>
 </footer>
 </body>
 </html>
