@@ -5,6 +5,7 @@ const CHAVE_BLOQUEIO_LOGIN = "loja:bloqueio-login";
 const CHAVE_CARRINHO = "loja:carrinho";
 const CHAVE_ESTOQUE = "loja:estoque";
 const CHAVE_COMPRAS = "loja:compras";
+const CHAVE_MENSAGENS = "loja:mensagens";
 
 function lerDados(chave, valorPadrao) {
   try {
