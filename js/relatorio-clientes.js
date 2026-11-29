@@ -62,6 +62,36 @@ function criarCelulaDestacada(texto, termo) {
   return celula;
 }
 
+function posicaoNoCpfFormatado(posicaoNosDigitos) {
+  let posicao = posicaoNosDigitos;
+  if (posicaoNosDigitos >= 3) {
+    posicao = posicao + 1;
+  }
+  if (posicaoNosDigitos >= 6) {
+    posicao = posicao + 1;
+  }
+  if (posicaoNosDigitos >= 9) {
+    posicao = posicao + 1;
+  }
+  return posicao;
+}
+
+function criarCelulaDoCpf(cpf, termo) {
+  const cpfFormatado = formatarCpf(cpf);
+  const termoSemMascara = termo.replaceAll(".", "").replaceAll("-", "");
+  const posicao = cpf.indexOf(termoSemMascara);
+  if (termoSemMascara === "" || somenteDigitos(termoSemMascara) !== termoSemMascara || posicao === -1) {
+    return criarCelulaDestacada(cpfFormatado, termo);
+  }
+  const inicio = posicaoNoCpfFormatado(posicao);
+  const fim = posicaoNoCpfFormatado(posicao + termoSemMascara.length - 1) + 1;
+  const celula = document.createElement("td");
+  const destaque = document.createElement("mark");
+  destaque.textContent = cpfFormatado.substring(inicio, fim);
+  celula.append(cpfFormatado.substring(0, inicio), destaque, cpfFormatado.substring(fim));
+  return celula;
+}
+
 function criarCelulaDeTexto(texto) {
   const celula = document.createElement("td");
   celula.textContent = texto;
@@ -104,7 +134,7 @@ function criarLinhaDeCliente(cliente) {
     criarCelulaDestacada(cliente.id, termo),
     criarCelulaDestacada(cliente.nome, termo),
     criarCelulaDestacada(cliente.email, termo),
-    criarCelulaDestacada(formatarCpf(cliente.cpf), termo),
+    criarCelulaDoCpf(cliente.cpf, termo),
     criarCelulaDeTexto(situacaoDoCliente(cliente))
   );
   const celulaDaAcao = document.createElement("td");
