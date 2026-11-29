@@ -31,6 +31,14 @@ function buscarItem(itens, idProduto) {
   return null;
 }
 
+function quantidadeNoCarrinho(idProduto) {
+  const item = buscarItem(lerItensDoCarrinho(idDoCarrinhoAtual()), idProduto);
+  if (item === null) {
+    return 0;
+  }
+  return item.quantidade;
+}
+
 function adicionarAoCarrinho(idProduto, quantidade) {
   const produto = buscarProdutoPorId(idProduto);
   const idCarrinho = idDoCarrinhoAtual();

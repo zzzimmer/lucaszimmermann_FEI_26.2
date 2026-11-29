@@ -83,12 +83,23 @@ function abrirDetalhes(produto, caminhoRaiz) {
   document.getElementById("detalhe-nome").textContent = produto.nome;
   document.getElementById("detalhe-descricao").textContent = produto.descricao;
   document.getElementById("detalhe-preco").textContent = formatarPreco(produto.preco);
-  document.getElementById("detalhe-estoque").textContent = "Estoque disponível: " + estoqueAtual(produto);
-  const campoQuantidade = document.getElementById("detalhe-quantidade");
-  campoQuantidade.value = 1;
-  campoQuantidade.max = estoqueAtual(produto);
+  atualizarEstoqueDoDetalhe();
   document.getElementById("detalhe-mensagem").textContent = "";
   document.getElementById("dialogo-produto").showModal();
+}
+
+function atualizarEstoqueDoDetalhe() {
+  const noCarrinho = quantidadeNoCarrinho(produtoAberto.id);
+  const disponivel = estoqueAtual(produtoAberto) - noCarrinho;
+  let texto = "Estoque disponível: " + disponivel;
+  if (noCarrinho > 0) {
+    texto = texto + " (você já tem " + noCarrinho + " no carrinho)";
+  }
+  document.getElementById("detalhe-estoque").textContent = texto;
+  const campoQuantidade = document.getElementById("detalhe-quantidade");
+  campoQuantidade.value = 1;
+  campoQuantidade.max = disponivel;
+  document.getElementById("botao-adicionar-detalhe").disabled = disponivel < 1;
 }
 
 function fecharDetalhes() {
@@ -105,6 +116,7 @@ function adicionarProdutoAberto() {
   const erro = adicionarAoCarrinho(produtoAberto.id, quantidade);
   if (erro === "") {
     mensagem.textContent = "Produto adicionado ao carrinho.";
+    atualizarEstoqueDoDetalhe();
   } else {
     mensagem.textContent = erro;
   }
