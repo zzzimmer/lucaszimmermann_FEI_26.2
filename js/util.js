@@ -302,6 +302,13 @@ export function dataLocal(textoDaData) {
   return data.getFullYear() + "-" + mes + "-" + dia;
 }
 
+const formatoDeDataHora = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" });
+const formatoDeData = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short" });
+
 export function formatarDataHora(textoDaData) {
-  return new Date(textoDaData).toLocaleString("pt-BR");
+  return formatoDeDataHora.format(new Date(textoDaData));
+}
+
+export function formatarData(textoDaData) {
+  return formatoDeData.format(new Date(textoDaData + "T00:00:00"));
 }

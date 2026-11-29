@@ -62,7 +62,7 @@ function imprimirRelatorio() {
 }
 
 function preencherCabecalhoERodape(administrador) {
-  document.getElementById("data-emissao").textContent = new Date().toLocaleString("pt-BR");
+  document.getElementById("data-emissao").textContent = formatarDataHora(new Date().toISOString());
   document.getElementById("admin-responsavel").textContent = administrador.nome + " (" + administrador.email + ")";
 }
 

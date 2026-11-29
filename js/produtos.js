@@ -38,7 +38,9 @@ export function devolverAoEstoque(itens) {
   return salvarDados(CHAVE_ESTOQUE, estoques);
 }
 
+const formatoDeMoeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+
 export function formatarPreco(valor) {
-  return "R$ " + valor.toFixed(2).replace(".", ",");
+  return formatoDeMoeda.format(valor);
 }
 
