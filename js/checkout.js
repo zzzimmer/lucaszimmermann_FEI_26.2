@@ -1,6 +1,6 @@
 import { exigirLogin } from "./auth.js";
-import { lerItensDoCarrinho } from "./carrinho.js";
-import { calcularSubtotal, nomeDaFormaDePagamento, registrarCompra, verificarEstoque } from "./compras.js";
+import { calcularSubtotal, lerItensDoCarrinho } from "./carrinho.js";
+import { nomeDaFormaDePagamento, registrarCompra, verificarEstoque } from "./compras.js";
 import { buscarProdutoPorId, formatarPreco } from "./produtos.js";
 import { exibirValidacao, focarPrimeiroInvalido } from "./ui.js";
 import { somenteDigitos, validarCep, validarCvv, validarNumeroCartao, validarTextoMinimo, validarValidadeCartao } from "./util.js";

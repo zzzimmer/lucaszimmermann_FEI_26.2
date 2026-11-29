@@ -6,6 +6,7 @@ export const CHAVE_CARRINHO = "loja:carrinho";
 export const CHAVE_ESTOQUE = "loja:estoque";
 export const CHAVE_COMPRAS = "loja:compras";
 export const CHAVE_MENSAGENS = "loja:mensagens";
+export const CHAVE_CUPONS_APLICADOS = "loja:cupons-aplicados";
 
 export function lerDados(chave, valorPadrao) {
   try {
