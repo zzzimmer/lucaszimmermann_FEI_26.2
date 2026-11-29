@@ -1,3 +1,10 @@
+import { iniciarSessao } from "./auth.js";
+import { mesclarCarrinhoDoVisitante } from "./carrinho.js";
+import { buscarClientePorEmail } from "./clientes.js";
+import { CHAVE_BLOQUEIO_LOGIN, lerDados, removerDados, salvarDados } from "./storage.js";
+import { exibirValidacao, focarPrimeiroInvalido } from "./ui.js";
+import { gerarHashSenha, validarFormatoEmail } from "./util.js";
+
 const formularioLogin = document.getElementById("form-login");
 const campoEmail = document.getElementById("email");
 const campoSenha = document.getElementById("senha");

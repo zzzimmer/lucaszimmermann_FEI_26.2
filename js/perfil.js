@@ -1,3 +1,9 @@
+import { buscarUsuarioLogado, encerrarSessao, exigirLogin } from "./auth.js";
+import "./carrinho.js";
+import { atualizarCliente, cpfJaCadastrado, emailJaCadastrado, excluirCliente } from "./clientes.js";
+import { exibirValidacao, focarPrimeiroInvalido, mostrarErro, mostrarForcaSenha } from "./ui.js";
+import { formatarCpf, gerarHashSenha, gerarSalt, somenteDigitos, validarConfirmacaoSenha, validarCpf, validarFormatoEmail, validarNome, validarSenha, validarTelefone } from "./util.js";
+
 const formularioPerfil = document.getElementById("form-perfil");
 const campoId = document.getElementById("id");
 const campoNome = document.getElementById("nome");

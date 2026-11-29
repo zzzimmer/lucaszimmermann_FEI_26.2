@@ -10,7 +10,7 @@ function ehLetraMaiuscula(caractere) {
   return caractere >= "A" && caractere <= "Z";
 }
 
-function somenteDigitos(texto) {
+export function somenteDigitos(texto) {
   let resultado = "";
   for (let i = 0; i < texto.length; i++) {
     if (ehDigito(texto[i])) {
@@ -20,7 +20,7 @@ function somenteDigitos(texto) {
   return resultado;
 }
 
-function validarNome(nome) {
+export function validarNome(nome) {
   const texto = nome.trim();
   if (texto.length < 3) {
     return "O nome deve ter pelo menos 3 caracteres.";
@@ -38,7 +38,7 @@ function validarNome(nome) {
   return "";
 }
 
-function validarFormatoEmail(email) {
+export function validarFormatoEmail(email) {
   const texto = email.trim();
   if (texto === "") {
     return "Informe o e-mail.";
@@ -50,7 +50,7 @@ function validarFormatoEmail(email) {
   return "";
 }
 
-function validarTelefone(telefone) {
+export function validarTelefone(telefone) {
   const texto = telefone.trim();
   if (texto === "") {
     return "Informe o telefone.";
@@ -66,7 +66,7 @@ function validarTelefone(telefone) {
   return "";
 }
 
-function validarSenha(senha) {
+export function validarSenha(senha) {
   if (senha === "") {
     return "Informe a senha.";
   }
@@ -89,7 +89,7 @@ function validarSenha(senha) {
   return "";
 }
 
-function validarConfirmacaoSenha(senha, confirmacao) {
+export function validarConfirmacaoSenha(senha, confirmacao) {
   if (confirmacao === "") {
     return "Repita a senha.";
   }
@@ -99,7 +99,7 @@ function validarConfirmacaoSenha(senha, confirmacao) {
   return "";
 }
 
-function calcularForcaSenha(senha) {
+export function calcularForcaSenha(senha) {
   if (senha === "") {
     return "";
   }
@@ -144,7 +144,7 @@ function calcularForcaSenha(senha) {
   return "Forte";
 }
 
-function formatarCpf(texto) {
+export function formatarCpf(texto) {
   let digitos = somenteDigitos(texto);
   if (digitos.length > 11) {
     digitos = digitos.substring(0, 11);
@@ -176,7 +176,7 @@ function calcularDigitoVerificadorCpf(digitos, quantidadeDeDigitos) {
   return resto;
 }
 
-function validarCpf(cpf) {
+export function validarCpf(cpf) {
   const digitos = somenteDigitos(cpf);
   if (digitos === "") {
     return "Informe o CPF.";
@@ -201,7 +201,7 @@ function validarCpf(cpf) {
   return "";
 }
 
-function formatarIdCliente(numero) {
+export function formatarIdCliente(numero) {
   return "C" + String(numero).padStart(3, "0");
 }
 
@@ -213,19 +213,19 @@ function converterBytesParaHexadecimal(bytes) {
   return resultado;
 }
 
-function gerarSalt() {
+export function gerarSalt() {
   const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);
   return converterBytesParaHexadecimal(bytes);
 }
 
-async function gerarHashSenha(senha, salt) {
+export async function gerarHashSenha(senha, salt) {
   const textoEmBytes = new TextEncoder().encode(salt + senha);
   const resultado = await crypto.subtle.digest("SHA-256", textoEmBytes);
   return converterBytesParaHexadecimal(new Uint8Array(resultado));
 }
 
-function validarCep(cep) {
+export function validarCep(cep) {
   const texto = cep.trim();
   if (somenteDigitos(texto).length !== 8 || texto.length > 9) {
     return "Informe um CEP com 8 números, como 88000-000.";
@@ -233,14 +233,14 @@ function validarCep(cep) {
   return "";
 }
 
-function validarTextoMinimo(texto, tamanhoMinimo, mensagem) {
+export function validarTextoMinimo(texto, tamanhoMinimo, mensagem) {
   if (texto.trim().length < tamanhoMinimo) {
     return mensagem;
   }
   return "";
 }
 
-function validarNumeroCartao(numero) {
+export function validarNumeroCartao(numero) {
   const digitos = somenteDigitos(numero);
   if (digitos.length < 13 || digitos.length > 19) {
     return "O número do cartão deve ter de 13 a 19 números.";
@@ -264,7 +264,7 @@ function validarNumeroCartao(numero) {
   return "";
 }
 
-function validarValidadeCartao(validade) {
+export function validarValidadeCartao(validade) {
   const partes = validade.trim().split("/");
   if (partes.length !== 2 || partes[0].length !== 2 || partes[1].length !== 2) {
     return "Use o formato MM/AA, como 08/29.";
@@ -283,7 +283,7 @@ function validarValidadeCartao(validade) {
   return "";
 }
 
-function validarCvv(cvv) {
+export function validarCvv(cvv) {
   const texto = cvv.trim();
   if (texto.length < 3 || texto.length > 4 || somenteDigitos(texto) !== texto) {
     return "O CVV deve ter 3 ou 4 números.";
@@ -291,6 +291,17 @@ function validarCvv(cvv) {
   return "";
 }
 
-function normalizarTexto(texto) {
+export function normalizarTexto(texto) {
   return texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
+export function dataLocal(textoDaData) {
+  const data = new Date(textoDaData);
+  const mes = String(data.getMonth() + 1).padStart(2, "0");
+  const dia = String(data.getDate()).padStart(2, "0");
+  return data.getFullYear() + "-" + mes + "-" + dia;
+}
+
+export function formatarDataHora(textoDaData) {
+  return new Date(textoDaData).toLocaleString("pt-BR");
 }

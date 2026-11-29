@@ -1,4 +1,8 @@
-function idDoCarrinhoAtual() {
+import { buscarUsuarioLogado } from "./auth.js";
+import { buscarProdutoPorId, estoqueAtual } from "./produtos.js";
+import { CHAVE_CARRINHO, lerDados, salvarDados } from "./storage.js";
+
+export function idDoCarrinhoAtual() {
   const usuario = buscarUsuarioLogado();
   if (usuario === null) {
     return "visitante";
@@ -6,7 +10,7 @@ function idDoCarrinhoAtual() {
   return usuario.id;
 }
 
-function lerItensDoCarrinho(idCarrinho) {
+export function lerItensDoCarrinho(idCarrinho) {
   const carrinhos = lerDados(CHAVE_CARRINHO, {});
   if (carrinhos[idCarrinho] === undefined) {
     return [];
@@ -14,7 +18,7 @@ function lerItensDoCarrinho(idCarrinho) {
   return carrinhos[idCarrinho];
 }
 
-function salvarItensDoCarrinho(idCarrinho, itens) {
+export function salvarItensDoCarrinho(idCarrinho, itens) {
   const carrinhos = lerDados(CHAVE_CARRINHO, {});
   carrinhos[idCarrinho] = itens;
   const salvou = salvarDados(CHAVE_CARRINHO, carrinhos);
@@ -22,7 +26,7 @@ function salvarItensDoCarrinho(idCarrinho, itens) {
   return salvou;
 }
 
-function buscarItem(itens, idProduto) {
+export function buscarItem(itens, idProduto) {
   for (let i = 0; i < itens.length; i++) {
     if (itens[i].idProduto === idProduto) {
       return itens[i];
@@ -31,7 +35,7 @@ function buscarItem(itens, idProduto) {
   return null;
 }
 
-function quantidadeNoCarrinho(idProduto) {
+export function quantidadeNoCarrinho(idProduto) {
   const item = buscarItem(lerItensDoCarrinho(idDoCarrinhoAtual()), idProduto);
   if (item === null) {
     return 0;
@@ -39,7 +43,7 @@ function quantidadeNoCarrinho(idProduto) {
   return item.quantidade;
 }
 
-function adicionarAoCarrinho(idProduto, quantidade) {
+export function adicionarAoCarrinho(idProduto, quantidade) {
   const produto = buscarProdutoPorId(idProduto);
   const idCarrinho = idDoCarrinhoAtual();
   const itens = lerItensDoCarrinho(idCarrinho);
@@ -56,7 +60,7 @@ function adicionarAoCarrinho(idProduto, quantidade) {
   return "";
 }
 
-function alterarQuantidade(idProduto, variacao) {
+export function alterarQuantidade(idProduto, variacao) {
   const produto = buscarProdutoPorId(idProduto);
   const idCarrinho = idDoCarrinhoAtual();
   const itens = lerItensDoCarrinho(idCarrinho);
@@ -68,7 +72,7 @@ function alterarQuantidade(idProduto, variacao) {
   }
 }
 
-function removerDoCarrinho(idProduto) {
+export function removerDoCarrinho(idProduto) {
   const idCarrinho = idDoCarrinhoAtual();
   const itens = lerItensDoCarrinho(idCarrinho);
   const itensRestantes = [];
@@ -80,7 +84,7 @@ function removerDoCarrinho(idProduto) {
   salvarItensDoCarrinho(idCarrinho, itensRestantes);
 }
 
-function mesclarCarrinhoDoVisitante(idCliente) {
+export function mesclarCarrinhoDoVisitante(idCliente) {
   const itensDoVisitante = lerItensDoCarrinho("visitante");
   const itensDoCliente = lerItensDoCarrinho(idCliente);
   for (let i = 0; i < itensDoVisitante.length; i++) {

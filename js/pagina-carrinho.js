@@ -1,3 +1,7 @@
+import { exigirLogin } from "./auth.js";
+import { alterarQuantidade, idDoCarrinhoAtual, lerItensDoCarrinho, removerDoCarrinho } from "./carrinho.js";
+import { buscarProdutoPorId, estoqueAtual, formatarPreco } from "./produtos.js";
+
 const corpoDaTabela = document.getElementById("itens-carrinho");
 const textoTotal = document.getElementById("total-carrinho");
 const avisoCarrinhoVazio = document.getElementById("carrinho-vazio");

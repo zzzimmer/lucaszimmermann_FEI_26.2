@@ -1,4 +1,6 @@
-function mostrarErro(campo, mensagem) {
+import { calcularForcaSenha } from "./util.js";
+
+export function mostrarErro(campo, mensagem) {
   const paragrafoDeErro = document.getElementById("erro-" + campo.id);
   paragrafoDeErro.textContent = mensagem;
   campo.classList.add("campo-invalido");
@@ -10,7 +12,7 @@ function limparErro(campo) {
   campo.classList.remove("campo-invalido");
 }
 
-function exibirValidacao(campo, mensagem) {
+export function exibirValidacao(campo, mensagem) {
   if (mensagem === "") {
     limparErro(campo);
     return true;
@@ -19,7 +21,7 @@ function exibirValidacao(campo, mensagem) {
   return false;
 }
 
-function mostrarForcaSenha(paragrafo, senha) {
+export function mostrarForcaSenha(paragrafo, senha) {
   const forca = calcularForcaSenha(senha);
   if (forca === "") {
     paragrafo.textContent = "";
@@ -28,10 +30,20 @@ function mostrarForcaSenha(paragrafo, senha) {
   }
 }
 
-function focarPrimeiroInvalido(camposInvalidos) {
+export function focarPrimeiroInvalido(camposInvalidos) {
   if (camposInvalidos.length > 0) {
     camposInvalidos[0].focus();
     return false;
   }
   return true;
+}
+
+export function criarCelulaDeTexto(texto) {
+  const celula = document.createElement("td");
+  celula.textContent = texto;
+  return celula;
+}
+
+export function impedirEnvioDoFormulario(evento) {
+  evento.preventDefault();
 }

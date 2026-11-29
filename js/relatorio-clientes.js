@@ -1,3 +1,7 @@
+import { atualizarCliente, buscarClientePorId, listarClientes } from "./clientes.js";
+import { criarCelulaDeTexto, impedirEnvioDoFormulario } from "./ui.js";
+import { formatarCpf, normalizarTexto, somenteDigitos } from "./util.js";
+
 const CLIENTES_POR_PAGINA = 10;
 const corpoDosClientes = document.getElementById("corpo-clientes");
 const campoBuscaClientes = document.getElementById("busca-clientes");
@@ -5,7 +9,7 @@ let paginaDeClientes = 1;
 let colunaDeOrdenacao = "id";
 let ordemCrescente = true;
 
-function listarSomenteClientes() {
+export function listarSomenteClientes() {
   const todos = listarClientes();
   const resultado = [];
   for (let i = 0; i < todos.length; i++) {
@@ -37,7 +41,7 @@ function clienteCombinaComBusca(cliente, termo) {
   return false;
 }
 
-function filtrarClientes() {
+export function filtrarClientes() {
   const termo = campoBuscaClientes.value.trim();
   const todos = listarSomenteClientes();
   const resultado = [];
@@ -92,13 +96,7 @@ function criarCelulaDoCpf(cpf, termo) {
   return celula;
 }
 
-function criarCelulaDeTexto(texto) {
-  const celula = document.createElement("td");
-  celula.textContent = texto;
-  return celula;
-}
-
-function situacaoDoCliente(cliente) {
+export function situacaoDoCliente(cliente) {
   if (cliente.bloqueado === true) {
     return "Bloqueado";
   }
@@ -143,7 +141,7 @@ function criarLinhaDeCliente(cliente) {
   return linha;
 }
 
-function compararClientes(clienteA, clienteB) {
+export function compararClientes(clienteA, clienteB) {
   const valorA = String(clienteA[colunaDeOrdenacao]);
   const valorB = String(clienteB[colunaDeOrdenacao]);
   let resultado = valorA.localeCompare(valorB);
@@ -202,11 +200,7 @@ function buscarClientes() {
   mostrarClientes();
 }
 
-function impedirEnvioDoFormulario(evento) {
-  evento.preventDefault();
-}
-
-function iniciarRelatorioDeClientes() {
+export function iniciarRelatorioDeClientes() {
   campoBuscaClientes.addEventListener("input", buscarClientes);
   document.getElementById("form-busca-clientes").addEventListener("submit", impedirEnvioDoFormulario);
   const botoesDeOrdenar = document.getElementsByClassName("botao-ordenar");

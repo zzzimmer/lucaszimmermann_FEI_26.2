@@ -1,3 +1,9 @@
+import { iniciarSessao } from "./auth.js";
+import { mesclarCarrinhoDoVisitante } from "./carrinho.js";
+import { adicionarCliente, cpfJaCadastrado, emailJaCadastrado, gerarIdCliente } from "./clientes.js";
+import { exibirValidacao, focarPrimeiroInvalido, mostrarForcaSenha } from "./ui.js";
+import { formatarCpf, gerarHashSenha, gerarSalt, somenteDigitos, validarConfirmacaoSenha, validarCpf, validarFormatoEmail, validarNome, validarSenha, validarTelefone } from "./util.js";
+
 const formularioCadastro = document.getElementById("form-cadastro");
 const campoNome = document.getElementById("nome");
 const campoEmail = document.getElementById("email");

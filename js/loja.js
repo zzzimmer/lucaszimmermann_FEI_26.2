@@ -1,3 +1,7 @@
+import "./carrinho.js";
+import { PRODUTOS } from "./data/produtos.js";
+import { ligarBotoesDoDetalhe, mostrarProdutos } from "./vitrine.js";
+
 const formularioFiltros = document.getElementById("form-filtros-loja");
 const campoBusca = document.getElementById("busca");
 const campoCategoria = document.getElementById("categoria");

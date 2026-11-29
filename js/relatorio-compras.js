@@ -1,3 +1,9 @@
+import { alterarStatusDaCompra, buscarCompraPorId, listarCompras, nomeDaFormaDePagamento } from "./compras.js";
+import { formatarPreco } from "./produtos.js";
+import { mostrarPainel } from "./relatorio-painel.js";
+import { criarCelulaDeTexto, impedirEnvioDoFormulario } from "./ui.js";
+import { dataLocal, formatarDataHora, normalizarTexto } from "./util.js";
+
 const formularioBuscaCompras = document.getElementById("form-busca-compras");
 const corpoDasCompras = document.getElementById("corpo-compras");
 const dialogoCompra = document.getElementById("dialogo-compra");
@@ -8,18 +14,7 @@ function valorDoCampo(id) {
   return document.getElementById(id).value.trim();
 }
 
-function dataLocalDaCompra(compra) {
-  const data = new Date(compra.dataHora);
-  const mes = String(data.getMonth() + 1).padStart(2, "0");
-  const dia = String(data.getDate()).padStart(2, "0");
-  return data.getFullYear() + "-" + mes + "-" + dia;
-}
-
-function formatarDataHora(textoDaData) {
-  return new Date(textoDaData).toLocaleString("pt-BR");
-}
-
-function nomesDosProdutos(compra) {
+export function nomesDosProdutos(compra) {
   const nomes = [];
   for (let i = 0; i < compra.itens.length; i++) {
     nomes.push(compra.itens[i].nome);
@@ -27,7 +22,7 @@ function nomesDosProdutos(compra) {
   return nomes.join(", ");
 }
 
-function quantidadeDeItens(compra) {
+export function quantidadeDeItens(compra) {
   let quantidade = 0;
   for (let i = 0; i < compra.itens.length; i++) {
     quantidade = quantidade + compra.itens[i].quantidade;
@@ -47,7 +42,7 @@ function compraCombinaComFiltros(compra) {
   const valorMinimo = valorDoCampo("busca-valor-minimo");
   const valorMaximo = valorDoCampo("busca-valor-maximo");
   const produto = valorDoCampo("busca-produto");
-  const dataDaCompra = dataLocalDaCompra(compra);
+  const dataDaCompra = dataLocal(compra.dataHora);
 
   if (id !== "" && !textoContem(compra.id, id)) {
     return false;
@@ -73,7 +68,7 @@ function compraCombinaComFiltros(compra) {
   return true;
 }
 
-function filtrarCompras() {
+export function filtrarCompras() {
   const todas = listarCompras();
   const resultado = [];
   for (let i = 0; i < todas.length; i++) {
@@ -165,7 +160,7 @@ function limparFiltrosDeCompras() {
   mostrarCompras();
 }
 
-function iniciarRelatorioDeCompras() {
+export function iniciarRelatorioDeCompras() {
   formularioBuscaCompras.addEventListener("input", mostrarCompras);
   formularioBuscaCompras.addEventListener("submit", impedirEnvioDoFormulario);
   document.getElementById("botao-limpar-filtros").addEventListener("click", limparFiltrosDeCompras);

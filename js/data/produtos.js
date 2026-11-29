@@ -1,4 +1,4 @@
-const PRODUTOS = [
+export const PRODUTOS = [
   { id: "P001", nome: "Camiseta", categoria: "vestuario", descricao: "Uma camiseta muito boa", preco: 50, imagem: "img/camiseta.jpg", estoque: 20 },
   { id: "P002", nome: "Calça", categoria: "vestuario", descricao: "Uma calça para jovem", preco: 300, imagem: "img/calca.jpg", estoque: 8 },
   { id: "P003", nome: "Telefone", categoria: "eletronicos", descricao: "O melhor celular do mundo!", preco: 850, imagem: "img/telefone.jpg", estoque: 3 },

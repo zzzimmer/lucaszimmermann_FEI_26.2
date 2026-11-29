@@ -1,12 +1,15 @@
-function listarClientes() {
+import { CHAVE_CLIENTES, CHAVE_CONTADORES, lerDados, salvarDados } from "./storage.js";
+import { formatarIdCliente, somenteDigitos } from "./util.js";
+
+export function listarClientes() {
   return lerDados(CHAVE_CLIENTES, []);
 }
 
-function salvarClientes(clientes) {
+export function salvarClientes(clientes) {
   return salvarDados(CHAVE_CLIENTES, clientes);
 }
 
-function buscarClientePorId(id) {
+export function buscarClientePorId(id) {
   const clientes = listarClientes();
   for (let i = 0; i < clientes.length; i++) {
     if (clientes[i].id === id) {
@@ -16,7 +19,7 @@ function buscarClientePorId(id) {
   return null;
 }
 
-function buscarClientePorEmail(email) {
+export function buscarClientePorEmail(email) {
   const emailProcurado = email.trim().toLowerCase();
   const clientes = listarClientes();
   for (let i = 0; i < clientes.length; i++) {
@@ -27,7 +30,7 @@ function buscarClientePorEmail(email) {
   return null;
 }
 
-function emailJaCadastrado(email, idIgnorado) {
+export function emailJaCadastrado(email, idIgnorado) {
   const cliente = buscarClientePorEmail(email);
   if (cliente === null) {
     return false;
@@ -35,7 +38,7 @@ function emailJaCadastrado(email, idIgnorado) {
   return cliente.id !== idIgnorado;
 }
 
-function cpfJaCadastrado(cpf, idIgnorado) {
+export function cpfJaCadastrado(cpf, idIgnorado) {
   const cpfProcurado = somenteDigitos(cpf);
   const clientes = listarClientes();
   for (let i = 0; i < clientes.length; i++) {
@@ -46,7 +49,7 @@ function cpfJaCadastrado(cpf, idIgnorado) {
   return false;
 }
 
-function gerarIdCliente() {
+export function gerarIdCliente() {
   const contadores = lerDados(CHAVE_CONTADORES, {});
   if (contadores.clientes === undefined) {
     contadores.clientes = 0;
@@ -56,13 +59,13 @@ function gerarIdCliente() {
   return formatarIdCliente(contadores.clientes);
 }
 
-function adicionarCliente(cliente) {
+export function adicionarCliente(cliente) {
   const clientes = listarClientes();
   clientes.push(cliente);
   return salvarClientes(clientes);
 }
 
-function atualizarCliente(clienteAtualizado) {
+export function atualizarCliente(clienteAtualizado) {
   const clientes = listarClientes();
   for (let i = 0; i < clientes.length; i++) {
     if (clientes[i].id === clienteAtualizado.id) {
@@ -72,7 +75,7 @@ function atualizarCliente(clienteAtualizado) {
   return salvarClientes(clientes);
 }
 
-function excluirCliente(id) {
+export function excluirCliente(id) {
   const clientes = listarClientes();
   const clientesRestantes = [];
   for (let i = 0; i < clientes.length; i++) {

@@ -1,3 +1,10 @@
+import { exigirLogin } from "./auth.js";
+import { lerItensDoCarrinho } from "./carrinho.js";
+import { calcularSubtotal, nomeDaFormaDePagamento, registrarCompra, verificarEstoque } from "./compras.js";
+import { buscarProdutoPorId, formatarPreco } from "./produtos.js";
+import { exibirValidacao, focarPrimeiroInvalido } from "./ui.js";
+import { somenteDigitos, validarCep, validarCvv, validarNumeroCartao, validarTextoMinimo, validarValidadeCartao } from "./util.js";
+
 const etapas = ["etapa-resumo", "etapa-endereco", "etapa-pagamento", "etapa-confirmacao"];
 const corpoDoResumo = document.getElementById("itens-resumo");
 const formularioEndereco = document.getElementById("form-endereco");

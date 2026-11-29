@@ -1,3 +1,7 @@
+import { listarMensagens, marcarMensagemComoLida } from "./mensagens.js";
+import { criarCelulaDeTexto } from "./ui.js";
+import { formatarDataHora } from "./util.js";
+
 const corpoDasMensagens = document.getElementById("corpo-mensagens");
 
 function criarBotaoMarcarLida(mensagem) {
@@ -12,7 +16,7 @@ function criarBotaoMarcarLida(mensagem) {
   return botao;
 }
 
-function mostrarMensagens() {
+export function mostrarMensagens() {
   const mensagens = listarMensagens();
   let naoLidas = 0;
   corpoDasMensagens.textContent = "";

@@ -1,4 +1,8 @@
-function calcularSubtotal(itens) {
+import { lerItensDoCarrinho, salvarItensDoCarrinho } from "./carrinho.js";
+import { buscarProdutoPorId, darBaixaNoEstoque, devolverAoEstoque, estoqueAtual } from "./produtos.js";
+import { CHAVE_COMPRAS, CHAVE_CONTADORES, lerDados, salvarDados } from "./storage.js";
+
+export function calcularSubtotal(itens) {
   let subtotal = 0;
   for (let i = 0; i < itens.length; i++) {
     const produto = buscarProdutoPorId(itens[i].idProduto);
@@ -7,7 +11,7 @@ function calcularSubtotal(itens) {
   return subtotal;
 }
 
-function listarCompras() {
+export function listarCompras() {
   return lerDados(CHAVE_COMPRAS, []);
 }
 
@@ -21,7 +25,7 @@ function gerarIdCompra() {
   return "CP" + String(contadores.compras).padStart(3, "0");
 }
 
-function verificarEstoque(itens) {
+export function verificarEstoque(itens) {
   for (let i = 0; i < itens.length; i++) {
     const produto = buscarProdutoPorId(itens[i].idProduto);
     if (produto === null) {
@@ -34,7 +38,7 @@ function verificarEstoque(itens) {
   return "";
 }
 
-function registrarCompra(usuario, endereco, pagamento) {
+export function registrarCompra(usuario, endereco, pagamento) {
   const itens = lerItensDoCarrinho(usuario.id);
   const itensDaCompra = [];
   for (let i = 0; i < itens.length; i++) {
@@ -72,7 +76,7 @@ function registrarCompra(usuario, endereco, pagamento) {
   return compra;
 }
 
-function nomeDaFormaDePagamento(pagamento) {
+export function nomeDaFormaDePagamento(pagamento) {
   if (pagamento.forma === "cartao") {
     return "Cartão de crédito terminado em " + pagamento.ultimosDigitos;
   }
@@ -82,7 +86,7 @@ function nomeDaFormaDePagamento(pagamento) {
   return "Pix";
 }
 
-function buscarCompraPorId(idCompra) {
+export function buscarCompraPorId(idCompra) {
   const compras = listarCompras();
   for (let i = 0; i < compras.length; i++) {
     if (compras[i].id === idCompra) {
@@ -92,7 +96,7 @@ function buscarCompraPorId(idCompra) {
   return null;
 }
 
-function alterarStatusDaCompra(idCompra, novoStatus) {
+export function alterarStatusDaCompra(idCompra, novoStatus) {
   const compras = listarCompras();
   for (let i = 0; i < compras.length; i++) {
     if (compras[i].id === idCompra) {

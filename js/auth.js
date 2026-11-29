@@ -1,7 +1,10 @@
+import { buscarClientePorId, listarClientes, salvarClientes } from "./clientes.js";
+import { CHAVE_SESSAO, lerDados, removerDados, salvarDados } from "./storage.js";
+
 const TRINTA_MINUTOS = 30 * 60 * 1000;
 let indoParaLogin = false;
 
-function iniciarSessao(usuario) {
+export function iniciarSessao(usuario) {
   let perfil = "cliente";
   if (usuario.perfil === "administrador") {
     perfil = "administrador";
@@ -16,11 +19,11 @@ function iniciarSessao(usuario) {
   return salvarDados(CHAVE_SESSAO, sessao);
 }
 
-function encerrarSessao() {
+export function encerrarSessao() {
   return removerDados(CHAVE_SESSAO);
 }
 
-function buscarUsuarioLogado() {
+export function buscarUsuarioLogado() {
   const sessao = lerDados(CHAVE_SESSAO, null);
   if (sessao === null || Date.now() > sessao.expiraEm) {
     return null;
@@ -102,7 +105,7 @@ function atualizarMenu() {
   }
 }
 
-function exigirLogin() {
+export function exigirLogin() {
   const usuario = buscarUsuarioLogado();
   if (usuario === null) {
     irParaLogin("login");
@@ -110,7 +113,7 @@ function exigirLogin() {
   return usuario;
 }
 
-function exigirAdmin() {
+export function exigirAdmin() {
   const usuario = buscarUsuarioLogado();
   if (usuario === null || usuario.perfil !== "administrador") {
     irParaLogin("admin");

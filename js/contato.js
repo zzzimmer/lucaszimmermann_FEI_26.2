@@ -1,3 +1,8 @@
+import "./carrinho.js";
+import { salvarMensagem } from "./mensagens.js";
+import { exibirValidacao, focarPrimeiroInvalido } from "./ui.js";
+import { validarFormatoEmail, validarTextoMinimo } from "./util.js";
+
 const formularioContato = document.getElementById("form-contato");
 const campoNome = document.getElementById("nome");
 const campoEmail = document.getElementById("email");
