@@ -51,7 +51,17 @@
       <tbody id="itens-carrinho"></tbody>
     </table>
     <p id="carrinho-vazio" hidden>Seu carrinho está vazio.</p>
+    <form id="form-cupom" action="#">
+      <label for="cupom">Cupom de desconto</label>
+      <input type="text" id="cupom" placeholder="Ex.: DESCONTO10" autocomplete="off">
+      <button type="submit" class="botao">Aplicar cupom</button>
+      <button id="botao-remover-cupom" type="button" class="botao-remover" hidden>Remover cupom</button>
+      <p id="mensagem-cupom" role="status"></p>
+    </form>
+    <p><strong>Subtotal:</strong> <span id="subtotal-carrinho">R$ 0,00</span></p>
+    <p><strong>Desconto:</strong> <span id="desconto-carrinho">R$ 0,00</span></p>
     <p><strong>Total:</strong> <span id="total-carrinho">R$ 0,00</span></p>
+    <p>O frete é calculado pelo CEP ao finalizar a compra e é grátis a partir de R$ 300,00.</p>
     <a href="loja.html" class="botao">← Continuar comprando</a>
     <button id="botao-finalizar" type="button" class="botao">Finalizar compra</button>
   </section>
