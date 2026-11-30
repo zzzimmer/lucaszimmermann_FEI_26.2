@@ -15,6 +15,13 @@ Criada automaticamente na primeira vez que o site é aberto.
 - E-mail: `admin@tralharia.com`
 - Senha: `Admin1234`
 
+## Conta de cliente de exemplo
+
+Criada automaticamente na primeira vez que o site é aberto.
+
+- E-mail: `cliente@tralharia.com`
+- Senha: `Cliente123`
+
 ## Cupons
 
 | Código | Regra | Compra mínima | Validade |

@@ -1,4 +1,4 @@
-import { buscarClientePorId, listarClientes, salvarClientes } from "./clientes.js";
+import { adicionarCliente, buscarClientePorEmail, buscarClientePorId, gerarIdCliente, listarClientes, salvarClientes } from "./clientes.js";
 import { CHAVE_SESSAO, lerDados, removerDados, salvarDados } from "./storage.js";
 
 const TRINTA_MINUTOS = 30 * 60 * 1000;
@@ -143,7 +143,25 @@ function criarAdminSeNaoExistir() {
   salvarClientes(usuarios);
 }
 
+function criarClienteExemploSeNaoExistir() {
+  if (buscarClientePorEmail("cliente@tralharia.com") !== null) {
+    return;
+  }
+  adicionarCliente({
+    id: gerarIdCliente(),
+    nome: "Cliente Exemplo",
+    email: "cliente@tralharia.com",
+    telefone: "48999990000",
+    cpf: "52914736819",
+    salt: "327157ef81f8fea2384c05f42445c557",
+    hashSenha: "9d0d9e90657e021682c73799395393f9d33c1a8c162be85b6d86f181ae9b52e4",
+    perfil: "cliente",
+    bloqueado: false
+  });
+}
+
 criarAdminSeNaoExistir();
+criarClienteExemploSeNaoExistir();
 verificarSessao();
 atualizarMenu();
 setInterval(verificarSessao, 60000);
