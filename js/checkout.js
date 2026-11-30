@@ -1,5 +1,5 @@
 import { exigirLogin } from "./auth.js";
-import { calcularSubtotal, lerItensDoCarrinho } from "./carrinho.js";
+import { calcularValores, lerItensDoCarrinho } from "./carrinho.js";
 import { nomeDaFormaDePagamento, registrarCompra, verificarEstoque } from "./compras.js";
 import { buscarProdutoPorId, formatarPreco } from "./produtos.js";
 import { exibirValidacao, focarPrimeiroInvalido } from "./ui.js";
@@ -46,9 +46,27 @@ function mostrarResumo() {
     );
     corpoDoResumo.append(linha);
   }
-  const subtotal = calcularSubtotal(itens);
-  document.getElementById("resumo-subtotal").textContent = formatarPreco(subtotal);
-  document.getElementById("resumo-total").textContent = formatarPreco(subtotal);
+  const valores = calcularValores(itens, "");
+  let textoDoDesconto = formatarPreco(valores.desconto);
+  if (valores.cupom !== null) {
+    textoDoDesconto = textoDoDesconto + " (cupom " + valores.cupom.codigo + ")";
+  }
+  document.getElementById("resumo-subtotal").textContent = formatarPreco(valores.subtotal);
+  document.getElementById("resumo-desconto").textContent = textoDoDesconto;
+  document.getElementById("resumo-total").textContent = formatarPreco(valores.total);
+}
+
+function textoDosValores(valores) {
+  let textoDoFrete = formatarPreco(valores.frete);
+  if (valores.frete === 0) {
+    textoDoFrete = "grátis";
+  }
+  return "Subtotal: " + formatarPreco(valores.subtotal) + " | Desconto: " + formatarPreco(valores.desconto) + " | Frete: " + textoDoFrete;
+}
+
+function mostrarValoresComFrete() {
+  const valores = calcularValores(lerItensDoCarrinho(usuarioLogado.id), campoCep.value);
+  document.getElementById("valores-pagamento").textContent = textoDosValores(valores) + " | Total a pagar: " + formatarPreco(valores.total);
 }
 
 function irParaEndereco() {
@@ -72,6 +90,7 @@ function confirmarEndereco(evento) {
     camposInvalidos.push(campoCidade);
   }
   if (focarPrimeiroInvalido(camposInvalidos)) {
+    mostrarValoresComFrete();
     mostrarEtapa("etapa-pagamento");
   }
 }
@@ -109,6 +128,7 @@ function validarCartao() {
 
 function mostrarConfirmacao(compra) {
   document.getElementById("numero-pedido").textContent = compra.id;
+  document.getElementById("valores-pedido").textContent = textoDosValores(compra);
   document.getElementById("total-pedido").textContent = formatarPreco(compra.total);
   document.getElementById("forma-pedido").textContent = nomeDaFormaDePagamento(compra.pagamento);
   mostrarEtapa("etapa-confirmacao");

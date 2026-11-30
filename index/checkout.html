@@ -52,7 +52,7 @@
     </table>
     <p><strong>Subtotal:</strong> <span id="resumo-subtotal">R$ 0,00</span></p>
     <p><strong>Desconto:</strong> <span id="resumo-desconto">R$ 0,00</span></p>
-    <p><strong>Frete:</strong> <span id="resumo-frete">R$ 0,00</span></p>
+    <p><strong>Frete:</strong> <span id="resumo-frete">calculado depois do CEP</span></p>
     <p><strong>Total:</strong> <span id="resumo-total">R$ 0,00</span></p>
     <a href="carrinho.html" class="botao">← Voltar ao carrinho</a>
     <button id="botao-ir-endereco" type="button" class="botao">Continuar</button>
@@ -78,6 +78,7 @@
   </section>
   <section class="cartao" id="etapa-pagamento" hidden>
     <h2>3. Pagamento</h2>
+    <p id="valores-pagamento"></p>
     <form id="form-pagamento" action="#">
       <fieldset>
         <legend>Forma de pagamento</legend>
@@ -105,6 +106,7 @@
   <section class="cartao" id="etapa-confirmacao" hidden>
     <h2>4. Compra confirmada!</h2>
     <p>Número do pedido: <strong id="numero-pedido">CP000</strong></p>
+    <p id="valores-pedido"></p>
     <p>Total: <strong id="total-pedido">R$ 0,00</strong></p>
     <p>Forma de pagamento: <span id="forma-pedido">Pix</span></p>
     <a href="loja.html" class="botao">Continuar comprando</a>

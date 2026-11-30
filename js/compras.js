@@ -1,4 +1,4 @@
-import { calcularSubtotal, lerItensDoCarrinho, salvarItensDoCarrinho } from "./carrinho.js";
+import { calcularValores, lerItensDoCarrinho, removerCupom, salvarItensDoCarrinho } from "./carrinho.js";
 import { buscarProdutoPorId, darBaixaNoEstoque, devolverAoEstoque, estoqueAtual } from "./produtos.js";
 import { CHAVE_COMPRAS, CHAVE_CONTADORES, lerDados, salvarDados } from "./storage.js";
 
@@ -41,17 +41,20 @@ export function registrarCompra(usuario, endereco, pagamento) {
       quantidade: itens[i].quantidade
     });
   }
-  const subtotal = calcularSubtotal(itens);
-  const desconto = 0;
-  const frete = 0;
+  const valores = calcularValores(itens, endereco.cep);
+  let codigoDoCupom = "";
+  if (valores.cupom !== null) {
+    codigoDoCupom = valores.cupom.codigo;
+  }
   const compra = {
     id: gerarIdCompra(),
     cliente: { id: usuario.id, nome: usuario.nome, email: usuario.email },
     itens: itensDaCompra,
-    subtotal: subtotal,
-    desconto: desconto,
-    frete: frete,
-    total: subtotal - desconto + frete,
+    subtotal: valores.subtotal,
+    desconto: valores.desconto,
+    cupom: codigoDoCupom,
+    frete: valores.frete,
+    total: valores.total,
     pagamento: pagamento,
     endereco: endereco,
     dataHora: new Date().toISOString(),
@@ -64,6 +67,7 @@ export function registrarCompra(usuario, endereco, pagamento) {
   }
   darBaixaNoEstoque(itens);
   salvarItensDoCarrinho(usuario.id, []);
+  removerCupom();
   return compra;
 }
 
