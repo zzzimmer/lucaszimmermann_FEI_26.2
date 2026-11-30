@@ -15,6 +15,26 @@ Criada automaticamente na primeira vez que o site é aberto.
 - E-mail: `admin@tralharia.com`
 - Senha: `Admin1234`
 
+## Cupons
+
+| Código | Regra | Compra mínima | Validade |
+|---|---|---|---|
+| `DESCONTO10` | 10% de desconto | R$ 100,00 | 31/12/2026 |
+| `MENOS50` | R$ 50,00 de desconto | R$ 300,00 | 31/12/2026 |
+| `FRETEGRATIS` | Frete grátis | R$ 150,00 | 31/12/2026 |
+| `BLACKFRIDAY` | 20% de desconto (vencido) | R$ 200,00 | 28/11/2026 |
+
+## Faixas de frete
+
+| CEP | Frete |
+|---|---|
+| 88000-000 a 89999-999 (SC) | R$ 15,00 |
+| 80000-000 a 87999-999 (PR) | R$ 25,00 |
+| 90000-000 a 99999-999 (RS) | R$ 25,00 |
+| Demais CEPs | R$ 40,00 |
+
+Frete grátis em compras a partir de R$ 300,00.
+
 ## Mapa de chaves do localStorage
 
 Todas as chaves usam o prefixo `loja:`. Os valores são guardados em JSON.
