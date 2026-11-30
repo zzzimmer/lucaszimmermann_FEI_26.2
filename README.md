@@ -48,7 +48,7 @@ Todas as chaves usam o prefixo `loja:`. Os valores são guardados em JSON.
 
 | Chave | O que guarda | Formato |
 |---|---|---|
-| `loja:clientes` | Clientes cadastrados | Lista de `{ id, nome, email, telefone, cpf, salt, hashSenha }`. `id` no formato `C001`; `email` em minúsculas; `telefone` com 11 números; `cpf` só com os 11 números; `salt` e `hashSenha` em hexadecimal (SHA-256 de `salt + senha`). A senha nunca é guardada. |
+| `loja:clientes` | Clientes cadastrados | Lista de `{ id, nome, email, telefone, cpf, salt, hashSenha, perfil, bloqueado }`. `id` no formato `C001`; `perfil` é `"cliente"` ou `"administrador"`; `bloqueado` é `true` ou `false` (o admin bloqueia pelo relatório); `email` em minúsculas; `telefone` com 11 números; `cpf` só com os 11 números; `salt` e `hashSenha` em hexadecimal (SHA-256 de `salt + senha`). A senha nunca é guardada. |
 | `loja:contadores` | Último número usado em cada tipo de ID | `{ clientes: 3, compras: 2 }`. Só aumenta, nunca diminui, para um ID não ser reaproveitado. |
 | `loja:sessao` | Usuário logado | `{ idUsuario: "C001", perfil: "cliente", inicio: 1795000000000, expiraEm: 1795001800000 }`. `perfil` é `"cliente"` ou `"administrador"`; `inicio` e `expiraEm` em milissegundos. `expiraEm` é sempre 30 min depois da última interação (clique ou tecla). Removida ao sair, ao expirar ou ao excluir a conta. |
 | `loja:bloqueio-login` | Tentativas de login erradas | `{ tentativas: 2, bloqueadoAte: 1795000000000 }`. Na 3ª falha, `bloqueadoAte` recebe o horário atual + 60 s (em milissegundos) e as tentativas voltam a 0. Removida ao entrar com sucesso. |
