@@ -114,3 +114,5 @@ dialog { padding: 1.5rem; border: 1px solid #c9d3d8; border-radius: 8px; }
 .badge { padding: 0 .4rem; border-radius: 8px; background: var(--cor-destaque); color: var(--cor-texto); font-weight: bold; }
 .opcao-pagamento { font-weight: normal; }
 .opcao-pagamento input { display: inline; width: auto; margin: 0 .4rem 0 0; }
+.pedido { padding: .5rem 0; border-bottom: 1px solid #c9d3d8; }
+.pedido summary { font-weight: bold; cursor: pointer; }

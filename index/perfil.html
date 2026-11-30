@@ -92,17 +92,8 @@
   </dialog>
   <section class="cartao bloco-tabela">
     <h2>Meus pedidos</h2>
-    <table id="tabela-pedidos">
-      <caption>Pedidos realizados (exemplo)</caption>
-      <thead>
-        <tr><th scope="col">Pedido</th><th scope="col">Data</th><th scope="col">Total</th><th scope="col">Status</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>#1001</td><td>05/09/2026</td><td>R$ 350,00</td><td>Entregue</td></tr>
-        <tr><td>#1002</td><td>20/09/2026</td><td>R$ 850,00</td><td>Em transporte</td></tr>
-        <tr><td>#1003</td><td>02/10/2026</td><td>R$ 100,00</td><td>Aguardando pagamento</td></tr>
-      </tbody>
-    </table>
+    <p id="sem-pedidos" hidden>Você ainda não fez nenhum pedido.</p>
+    <div id="lista-pedidos"></div>
   </section>
 </main>
 <footer>

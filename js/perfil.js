@@ -1,8 +1,10 @@
 import { buscarUsuarioLogado, encerrarSessao, exigirLogin } from "./auth.js";
 import "./carrinho.js";
 import { atualizarCliente, cpfJaCadastrado, emailJaCadastrado, excluirCliente } from "./clientes.js";
+import { listarCompras, nomeDaFormaDePagamento } from "./compras.js";
+import { formatarPreco } from "./produtos.js";
 import { exibirValidacao, focarPrimeiroInvalido, mostrarErro, mostrarForcaSenha } from "./ui.js";
-import { formatarCpf, gerarHashSenha, gerarSalt, somenteDigitos, validarConfirmacaoSenha, validarCpf, validarFormatoEmail, validarNome, validarSenha, validarTelefone } from "./util.js";
+import { formatarCpf, formatarDataHora, gerarHashSenha, gerarSalt, somenteDigitos, validarConfirmacaoSenha, validarCpf, validarFormatoEmail, validarNome, validarSenha, validarTelefone } from "./util.js";
 
 const formularioPerfil = document.getElementById("form-perfil");
 const campoId = document.getElementById("id");
@@ -193,12 +195,62 @@ function confirmarExclusao() {
   window.location.href = "../index.html";
 }
 
+function criarParagrafo(texto) {
+  const paragrafo = document.createElement("p");
+  paragrafo.textContent = texto;
+  return paragrafo;
+}
+
+function criarPedido(compra) {
+  const resumo = document.createElement("summary");
+  resumo.textContent = compra.id + " — " + formatarDataHora(compra.dataHora) + " — " + formatarPreco(compra.total) + " — " + compra.status;
+
+  const listaDeItens = document.createElement("ul");
+  for (let i = 0; i < compra.itens.length; i++) {
+    const item = compra.itens[i];
+    const linha = document.createElement("li");
+    linha.textContent = item.quantidade + " x " + item.nome + " (" + formatarPreco(item.precoUnitario) + " cada)";
+    listaDeItens.append(linha);
+  }
+
+  let textoDoDesconto = formatarPreco(compra.desconto);
+  if (compra.cupom) {
+    textoDoDesconto = textoDoDesconto + " (cupom " + compra.cupom + ")";
+  }
+
+  const pedido = document.createElement("details");
+  pedido.className = "pedido";
+  pedido.append(
+    resumo,
+    listaDeItens,
+    criarParagrafo("Subtotal: " + formatarPreco(compra.subtotal) + " | Desconto: " + textoDoDesconto + " | Frete: " + formatarPreco(compra.frete)),
+    criarParagrafo("Pagamento: " + nomeDaFormaDePagamento(compra.pagamento)),
+    criarParagrafo("Entrega: " + compra.endereco.endereco + ", " + compra.endereco.cidade + " - CEP " + compra.endereco.cep)
+  );
+  return pedido;
+}
+
+function mostrarMeusPedidos(idCliente) {
+  const lista = document.getElementById("lista-pedidos");
+  const compras = listarCompras();
+  let quantidade = 0;
+  lista.textContent = "";
+  for (let i = compras.length - 1; i >= 0; i--) {
+    if (compras[i].cliente.id === idCliente) {
+      lista.append(criarPedido(compras[i]));
+      quantidade = quantidade + 1;
+    }
+  }
+  document.getElementById("sem-pedidos").hidden = quantidade > 0;
+}
+
 function iniciarPaginaPerfil() {
   const cliente = exigirLogin();
   if (cliente === null) {
     return;
   }
   preencherFormulario(cliente);
+  mostrarMeusPedidos(cliente.id);
 
   campoNome.addEventListener("input", validarCampoNome);
   campoEmail.addEventListener("input", validarCampoEmail);
